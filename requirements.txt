@@ -1,0 +1,4 @@
+# Build-time tools only; the published site has no Python runtime dependency.
+pypdf==7.4.2
+Pillow==13.0.0
+fonttools[woff]==4.63.0

@@ -1,0 +1,21 @@
+body {
+  margin: 0;
+  background: #f5f6f8;
+  color: #202a32;
+  font: 1rem/1.6 system-ui, sans-serif;
+}
+main {
+  max-width: 40rem;
+  margin: 12vh auto;
+  padding: 2rem;
+}
+a {
+  display: inline-block;
+  min-height: 44px;
+  color: #774a11;
+  text-underline-offset: .2em;
+}
+a:focus-visible {
+  outline: 2px solid #966019;
+  outline-offset: 4px;
+}

@@ -4,168 +4,313 @@
 <meta charset="UTF-8">
 <title>Dawid Majewski — CV</title>
 <meta name="author" content="Dawid Majewski">
-<!-- cv.html jest ŹRÓDŁEM dla tools/build_cv.py, nie stroną do czytania: nic do niego
-     nie linkuje, a body ma sztywne 210mm, więc na telefonie wygląda jak kartka.
-     Bez tego tagu Google indeksuje go obok właściwego CV/CV_Dawid_Majewski.pdf
-     i pokazuje w wynikach brzydszy duplikat. Chrome w --headless --print-to-pdf
-     tego nie interpretuje, więc build_cv.py działa bez zmian. -->
+
 <meta name="robots" content="noindex">
 <meta name="description" content="CV — Dawid Majewski. Student informatyki II stopnia (SI i uczenie maszynowe), infrastruktura IT, sieci, ERP.">
 <style>
-  /* ================================================================
-     FONTY: LOKALNE, NIE GOOGLE FONTS — TO NIE JEST KWESTIA GUSTU.
-     Google Fonts serwuje kroje w subsetach (latin + latin-ext), więc polskie
-     znaki pochodzą Z INNEGO PLIKU niż reszta wyrazu. Skia (silnik PDF Chrome)
-     zapisuje wtedy subset latin-ext jako font Type3 bez mapowania Unicode —
-     ZMIERZONE: "Wyrażam zgodę" wychodzi z PDF-a jako "Wyra ż am zgod ę",
-     "Doświadczenie" jako "Do ś wiadczenie". Parser ATS nie dopasuje ani jednego
-     polskiego słowa kluczowego, a klauzula RODO przestaje być wyszukiwalna.
-     Pełne, lokalne pliki TTF osadzają się jako Type0 z poprawnym ToUnicode.
-     Bricolage Grotesque jest fontem ZMIENNYM — Chrome eksportuje go do Type3
-     nawet lokalnie, dlatego w ./fonts/ leżą jego STATYCZNE instancje
-     (fontTools, opsz/wght przypięte). Nie podmieniać tego na <link>. */
-  @font-face{ font-family:"Plex"; src:url("./fonts/IBMPlexSans-Regular.ttf") format("truetype"); font-weight:400; font-style:normal; font-display:block }
-  @font-face{ font-family:"Plex"; src:url("./fonts/IBMPlexSans-SemiBold.ttf") format("truetype"); font-weight:600; font-style:normal; font-display:block }
-  @font-face{ font-family:"Plex"; src:url("./fonts/IBMPlexSans-Bold.ttf") format("truetype"); font-weight:700; font-style:normal; font-display:block }
-  @font-face{ font-family:"PlexMono"; src:url("./fonts/IBMPlexMono-Regular.ttf") format("truetype"); font-weight:400; font-style:normal; font-display:block }
-  @font-face{ font-family:"PlexMono"; src:url("./fonts/IBMPlexMono-Medium.ttf") format("truetype"); font-weight:500; font-style:normal; font-display:block }
-  @font-face{ font-family:"BricDisplay"; src:url("./fonts/Bricolage-Display750.ttf") format("truetype"); font-weight:400 800; font-style:normal; font-display:block }
-  @font-face{ font-family:"BricHead"; src:url("./fonts/Bricolage-Head650.ttf") format("truetype"); font-weight:400 800; font-style:normal; font-display:block }
+/* Pełne, lokalne TTF: z podzbiorów Google Fonts polskie znaki źle wychodzą z PDF. */
+@font-face {
+  font-family: "Plex";
+  src: url("./fonts/IBMPlexSans-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
 
-  @page{ size:A4; margin:0 }
-  *{ box-sizing:border-box; margin:0; padding:0; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+@font-face {
+  font-family: "Plex";
+  src: url("./fonts/IBMPlexSans-SemiBold.ttf") format("truetype");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
 
-  :root{
-    /* paleta 1:1 ze strony (index.html) */
-    --paper:#F5F6F8;
-    --panel:#FFFFFF;
-    --inset:#F0F2F5;
-    --mat:#FFFFFF;
-    --text:#202A32;
-    --muted:#52606C;
-    --muted-2:#5C6873;
-    --amber:#966019;        /* TEKST: 5.17:1 na papierze */
-    --amber-line:#966019;   /* WYŁĄCZNIE grafika >=2px. Nigdy tekst. */
-    --mint:#0E7351;
-    --line:#E2E6EB;
-    --line-strong:#D5DBE3;
-    --display:"BricDisplay",system-ui,sans-serif;
-    --head:"BricHead",system-ui,sans-serif;
-    --body:"Plex","IBM Plex Sans",system-ui,sans-serif;
-    --mono:"PlexMono","IBM Plex Mono",ui-monospace,monospace;
-  }
+@font-face {
+  font-family: "BricDisplay";
+  src: url("./fonts/Bricolage-Display750.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: block;
+}
 
-  html,body{ background:var(--paper) }
-  body{
-    font-family:var(--body);
-    color:var(--text);
-    font-size:9.36pt;
-    line-height:1.38;
-    /* dzielenie wyrazów i ligatury WYŁĄCZONE: jedno i drugie wstawia do strumienia
-       PDF glify, których parser ATS nie odwzoruje z powrotem na czyste słowo */
-    hyphens:none; -webkit-hyphens:none;
-    overflow-wrap:normal; word-break:normal;
-    font-variant-ligatures:none;
-    -webkit-font-smoothing:antialiased;
-  }
-  a{ color:inherit; text-decoration:none }
+@font-face {
+  font-family: "BricHead";
+  src: url("./fonts/Bricolage-Head650.ttf") format("truetype");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: block;
+}
 
-  .page{
-    width:210mm; height:296.6mm;   /* NIE 297mm: pełna wysokość zaokrągla się w górę
-                                      i Chrome dorzuca pustą drugą stronę */
-    overflow:hidden; position:relative;
-    padding:7mm 12mm 5mm 12mm;
-    background:var(--paper);
-  }
+@page {
+  size: A4;
+  margin: 0;
+}
 
-  /* ---------- szyna indeksów + jedna kolumna treści ----------
-     Jedna kolumna to decyzja pod ATS: prosty parser czyta PDF liniowo,
-     a układ dwukolumnowy potrafi przepleść sidebar z treścią główną. */
-  .row{ display:block }
-  .rail{ font-family:var(--mono); font-size:7.7pt; font-weight:500; color:var(--amber); letter-spacing:.06em; padding-top:1.5pt }
-  .rail .tick{ display:block; width:11mm; height:2px; background:var(--amber-line); margin-top:3pt; opacity:.55 }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
 
-  /* ---------- nagłówek ---------- */
-  .head{ display:grid; grid-template-columns:minmax(0,1fr) 24mm; column-gap:5mm; align-items:start; padding:8pt 9pt; border:1px solid var(--line-strong);border-radius:4mm;background:var(--panel) }
-  .name{ font-family:var(--display); font-size:22.88pt; font-weight:750; letter-spacing:-.01em; line-height:1.05; color:var(--text) }
-  .name .surname{ color:var(--muted);margin-left:.1em }
-  .headline{ font-size:9.88pt; font-weight:500; color:var(--muted); margin-top:2pt; line-height:1.3 }
-  .meta{ font-family:var(--mono); font-size:7.28pt; color:var(--muted-2); letter-spacing:.01em; margin-top:4pt; line-height:1.45 }
-  .meta a{ color:var(--muted-2) }
-  .meta .k{ color:var(--text); font-weight:500 }
-  .meta .status{ color:var(--mint); font-weight:500 }
+:root {
+  --paper: #F5F6F8;
+  --panel: #FFFFFF;
+  --inset: #F0F2F5;
+  --mat: #FFFFFF;
+  --text: #202A32;
+  --muted: #52606C;
+  --muted-2: #5C6873;
+  --amber: #966019;
+  --amber-line: #966019;
+  --mint: #0E7351;
+  --line: #E2E6EB;
+  --line-strong: #D5DBE3;
+  --display: "BricDisplay",system-ui,sans-serif;
+  --head: "BricHead",system-ui,sans-serif;
+  --body: "Plex","IBM Plex Sans",system-ui,sans-serif;
+  --mono: "PlexMono","IBM Plex Mono",ui-monospace,monospace;
+}
 
-  /* Oryginalny portret, bez ozdobnych znaczników. */
-  .shot{width:24mm;border:1px solid var(--line-strong);border-radius:3mm;overflow:hidden;background:var(--panel)}
-  .shot img{display:block;width:100%;height:32mm;object-fit:cover;object-position:50% 12%}
+html, body {
+  background: var(--paper);
+}
 
-  /* ---------- sekcje ---------- */
-  section{ margin-top:10pt }
-  h2{
-    font-family:var(--head); font-size:10pt; font-weight:650; text-transform:none;
-    letter-spacing:.03em; color:var(--text);
-    padding-bottom:1.6pt; margin-bottom:3.2pt; border-bottom:1px solid var(--line-strong);
-  }
-  p.lead{ color:var(--muted) }
+body {
+  font-family: var(--body);
+  color: var(--text);
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-variant-ligatures: none;
+  -webkit-font-smoothing: antialiased;
+  font-size: 10pt;
+  line-height: 1.28;
+}
 
-  .item{ margin-top:3.6pt }
-  .item:first-child{ margin-top:0 }
-  /* Data JEST wtopiona w blok tytułu (float), a nie osobnym boxem obok niego.
-     Powód jest wyłącznie parserowy: przy dwóch osobnych boxach pdfminer w domyślnym
-     trybie boxes_flow przenosił wąski box z prawej pod NASTĘPNY nagłówek sekcji —
-     ZMIERZONE: w wersji EN "2023–present" lądowało pod "PROJECTS". Wygląd bez zmian. */
-  .item-h{ display:block; overflow:hidden }
-  .role{ font-size:10.19pt; font-weight:600; color:var(--text); line-height:1.25 }
-  .when{ float:right; margin-left:6mm; font-family:var(--mono); font-size:7.8pt;
-    font-weight:400; color:var(--muted-2); white-space:nowrap }
-  .org{ font-size:9.26pt; color:var(--muted); margin-top:.5pt }
-  ul{ list-style:disc; margin:2.5pt 0 0 4mm }
-  li{ color:var(--muted); margin-bottom:1.2pt; padding-left:1mm }
-  li:last-child{ margin-bottom:0 }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-  .edu{ display:grid; grid-template-columns:1fr; row-gap:2pt }
+.page {
+  width: 210mm;
+  min-height: 296mm;
+  height: auto;
+  overflow: visible;
+  position: relative;
+  padding: 6mm 12mm 5mm 12mm;
+  background: var(--paper);
+}
 
-  .skl{ display:grid; grid-template-columns:33mm 1fr; column-gap:3mm; row-gap:2.0pt }
-  .skl dt{ font-family:var(--mono); font-size:7.18pt; text-transform:uppercase; color:var(--amber); padding-top:1pt }
-  .skl dd{ font-size:8.74pt; color:var(--muted) }
+.row {
+  display: block;
+}
 
-  /* ---------- klauzule ----------
-     Dwa ODDZIELNE akapity, nie jedno oświadczenie: zgoda musi być granularna
-     (art. 7 RODO). Pierwsza — obowiązkowa, bo CV zawiera zdjęcie i zainteresowania,
-     czyli dane spoza katalogu art. 22(1) §1 Kodeksu pracy. Druga — dobrowolna,
-     na przyszłe rekrutacje. 6.6pt: czytelne; mikrodruk bywa podważany jako brak
-     świadomej zgody. */
-  .rodo{
-    position:absolute; left:12mm; right:12mm; bottom:5mm;
-    padding-top:3pt; border-top:1px solid var(--line);
-    font-size:7.28pt; line-height:1.3; color:var(--muted-2);   /* 7pt to DOLNA granica z wytycznych:
-        mikrodruk daje się podważyć jako brak świadomej zgody. Nie zmniejszać. */
-  }
-  .rodo p+p{ margin-top:2.5pt }
+.head {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 22.5mm;
+  column-gap: 5mm;
+  align-items: start;
+  border: 1px solid var(--line-strong);
+  border-radius: 4mm;
+  padding: 8pt;
+  background: #fff;
+}
 
-  .head{border-radius:4mm;padding:10pt;background:#fff}
-  .name{font-size:25pt}
-  .headline{color:var(--amber);font-size:10pt;margin-top:4pt}
-  .item{margin-top:7pt}
-  h2{font-size:10.5pt;padding-bottom:3pt;margin-bottom:5pt}
-  .skl{grid-template-columns:34mm 1fr;row-gap:4pt}
-  .skl dt{text-transform:none;font-family:var(--body);font-weight:600;font-size:8.6pt}
+.name {
+  font-family: var(--display);
+  font-weight: 750;
+  letter-spacing: -.01em;
+  line-height: 1.05;
+  color: var(--text);
+  font-size: 25pt;
+}
 
-  /* Czytelna skala typograficzna dla A4. */
-  body{font-size:10pt;line-height:1.32}
-  .meta{font-family:var(--body);font-size:8.5pt;line-height:1.4;letter-spacing:0}
-  .meta .k{font-weight:600}
-  h2{font-size:11.5pt;letter-spacing:0;padding-bottom:2.5pt;margin-bottom:4pt}
-  .role{font-size:10.5pt;line-height:1.25}
-  .org{font-size:9.5pt}
-  .when{font-family:var(--body);font-size:8.5pt;letter-spacing:0}
-  .skl dt{font-size:9.5pt;padding-top:0}
-  .skl dd{font-size:9.5pt;line-height:1.3}
-  .skl{row-gap:3pt}
-  section{margin-top:8pt}
-  .item{margin-top:5pt}
-  li{margin-bottom:1pt}
-  .rodo{font-size:8pt;line-height:1.25}
+.name .surname {
+  color: var(--muted);
+  margin-left: .1em;
+}
+
+.headline {
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--amber);
+  font-size: 10pt;
+  margin-top: 4pt;
+}
+
+.meta {
+  color: var(--muted-2);
+  margin-top: 4pt;
+  font-family: var(--body);
+  font-size: 8.5pt;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.meta a {
+  color: var(--muted-2);
+}
+
+.meta .k {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.meta .status {
+  color: var(--mint);
+  font-weight: 500;
+}
+
+.shot {
+  width: 22.5mm;
+  border: 1px solid var(--line-strong);
+  border-radius: 3mm;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 30mm;
+  object-fit: cover;
+  object-position: 50% 12%;
+}
+
+h2 {
+  font-family: var(--head);
+  font-weight: 650;
+  text-transform: none;
+  color: var(--text);
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 11.5pt;
+  letter-spacing: 0;
+  padding-bottom: 2.5pt;
+  margin-bottom: 3.5pt;
+}
+
+p.lead {
+  color: var(--muted);
+}
+
+.item:first-child {
+  margin-top: 0;
+}
+
+.item-h {
+  display: block;
+  overflow: hidden;
+}
+
+.role {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 4mm;
+  font-weight: 600;
+  color: var(--text);
+  font-size: 10.5pt;
+  line-height: 1.25;
+}
+
+.when {
+  font-weight: 400;
+  color: var(--muted-2);
+  white-space: nowrap;
+  font-family: var(--body);
+  font-size: 8.5pt;
+  letter-spacing: 0;
+}
+
+.org {
+  color: var(--muted);
+  margin-top: .5pt;
+  font-size: 9.5pt;
+}
+
+ul {
+  list-style: disc;
+  margin: 2.5pt 0 0 4mm;
+}
+
+li {
+  color: var(--muted);
+  padding-left: 1mm;
+  margin-bottom: 1pt;
+}
+
+li:last-child {
+  margin-bottom: 0;
+}
+
+.edu {
+  display: grid;
+  grid-template-columns: 1fr;
+  row-gap: 2pt;
+}
+
+/* Akcenty jak w sekcji Doświadczenie na stronie. */
+.job .org b {
+  color: var(--amber);
+  font-weight: 600;
+}
+
+.now {
+  color: var(--mint);
+  font-weight: 600;
+}
+
+li::marker {
+  color: var(--amber);
+}
+
+.skl {
+  display: grid;
+  column-gap: 3mm;
+  grid-template-columns: 34mm 1fr;
+  row-gap: 2pt;
+}
+
+.skl dt {
+  color: var(--amber);
+  text-transform: none;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 9.5pt;
+  padding-top: 0;
+}
+
+.skl dd {
+  color: var(--muted);
+  font-size: 9.5pt;
+  line-height: 1.3;
+}
+
+.rodo {
+  position: static;
+  margin-top: 6pt;
+  padding-top: 3pt;
+  border-top: 1px solid var(--line);
+  color: var(--muted-2);
+  font-size: 7.2pt;
+  line-height: 1.2;
+}
+
+.rodo p+p {
+  margin-top: 2.5pt;
+}
+
+section {
+  margin-top: 5pt;
+}
+
+.item {
+  margin-top: 5pt;
+}
 </style>
 </head>
 <body>
@@ -174,7 +319,7 @@
   <header class="head">
     <div>
       <h1 class="name">Dawid <span class="surname">Majewski</span></h1>
-      <div class="headline" data-en="IT Support · Databases · Systems Implementation">Wsparcie IT · Bazy danych · Wdrażanie systemów</div>
+      <div class="headline" data-en="IT Support · AI Tools · Databases · Systems Implementation">Wsparcie IT · Narzędzia AI · Bazy danych · Wdrażanie systemów</div>
       <div class="meta">
         <div><span class="k">E-mail:</span> <a href="mailto:dawid.majewski.it@gmail.com">dawid.majewski.it@gmail.com</a> &nbsp;·&nbsp; <span class="k" data-en="Mobile:">Tel.:</span> <a href="tel:+48607250449">+48 607 250 449</a></div>
         <div><span class="k" data-en="Location:">Lokalizacja:</span> <span data-en="Poznań / Łęka Mała, Poland">Poznań / Łęka Mała, Polska</span> &nbsp;·&nbsp; <span class="k">Portfolio:</span> <a href="https://dawidmajewskiit.pl">dawidmajewskiit.pl</a></div>
@@ -189,7 +334,7 @@
   <section class="row">
     <div>
       <h2 data-en="Profile">Profil</h2>
-      <p class="lead" data-en="I am studying for a master’s degree in computer science and want to develop a career in IT consulting or systems implementation. I combine an interest in databases and SQL with customer service experience and hands-on work in an IT department. I enjoy analysing needs, comparing solutions and explaining technical topics clearly.">Studiuję informatykę na II stopniu i chcę rozwijać się w konsultingu IT lub wdrażaniu systemów. Łączę zainteresowanie bazami danych i SQL z doświadczeniem w obsłudze klientów oraz praktyką zdobytą w dziale IT. Lubię analizować potrzeby, porównywać rozwiązania i jasno tłumaczyć zagadnienia techniczne.</p>
+      <p class="lead" data-en="I am studying for a master’s degree in computer science (AI and machine learning) and previously completed a degree specialising in network security. I like automation and use AI responsibly. It helps me find the cause of a problem faster. I take care of security and data anonymisation, and I test solutions in practice. I work well with people and explain technical matters clearly.">Jestem na studiach magisterskich z&nbsp;informatyki (AI i&nbsp;uczenie maszynowe), a&nbsp;wcześniej ukończyłem studia I&nbsp;stopnia na specjalności bezpieczeństwo sieci informatycznych. Lubię automatyzację i&nbsp;świadomie korzystam z&nbsp;AI. Dzięki temu szybciej docieram do przyczyny problemu. Dbam przy tym o&nbsp;bezpieczeństwo i&nbsp;anonimizację danych, a&nbsp;rozwiązania sprawdzam w&nbsp;praktyce. Dobrze pracuje mi się z&nbsp;ludźmi i&nbsp;jasno tłumaczę kwestie techniczne.</p>
     </div>
   </section>
 
@@ -197,28 +342,39 @@
     <div>
       <h2 data-en="Professional experience">Doświadczenie zawodowe</h2>
 
-      <div class="item">
+      <div class="item job">
         <div class="item-h">
-          <div class="role"><span class="when" data-en="2025 · internship, 3 months">2025 · staż, 3 miesiące</span><span data-en="IT Department Intern">Stażysta, Dział IT</span></div>
+          <div class="role"><span data-en="IT Department Intern">Stażysta, Dział IT</span><span class="when"><span data-en="Dec 2026–">12.2026–</span><span class="now" data-en="present">obecnie</span></span></div>
         </div>
-        <div class="org">Leszczyńska Fabryka Pomp — Leszno</div>
+        <div class="org"><b>CC Partners</b> · Leszno</div>
         <ul>
-<li data-en="Built a desktop application to monitor printers and toner usage and record computer cleaning dates. The application was put into use within the company.">Stworzyłem aplikację desktopową do monitorowania drukarek, zużycia tonerów i ewidencji dat czyszczenia komputerów. Aplikacja trafiła do użytku w firmie.</li>
-<li data-en="Designed a website from scratch in Figma. The design received positive feedback within the company and remained at the design stage.">Zaprojektowałem od podstaw stronę internetową w Figmie. Projekt spotkał się z pozytywnym odbiorem w firmie i pozostał na etapie graficznym.</li>
-<li data-en="Helped users resolve technical problems, configured workstations and worked on maintaining IT and network infrastructure.">Pomagałem użytkownikom rozwiązywać problemy techniczne, konfigurowałem stanowiska i pracowałem przy utrzymaniu infrastruktury IT oraz sieci.</li>
-<li data-en="Supported production and business processes in ERP systems.">Wspierałem procesy produkcyjne i biznesowe w systemach ERP.</li>
-</ul>
+          <li data-en="Write code and automate repetitive work with the help of AI tools.">Programuję i&nbsp;automatyzuję powtarzalną pracę z&nbsp;pomocą narzędzi AI.</li>
+        </ul>
       </div>
 
-      <div class="item">
+      <div class="item job">
         <div class="item-h">
-          <div class="role"><span class="when" data-en="2023–present">2023–obecnie</span><span data-en="Procurement &amp; Sales Coordinator">Koordynator ds. zaopatrzenia i sprzedaży</span></div>
+          <div class="role"><span data-en="Procurement &amp; Sales Coordinator">Koordynator ds. zaopatrzenia i sprzedaży</span><span class="when"><span>2023–</span><span class="now" data-en="present">obecnie</span></span></div>
         </div>
-        <div class="org" data-en="FISHKA — Pet &amp; Fishing Store — Rawicz">FISHKA — Market Zoologiczno-Wędkarski — Rawicz</div>
+        <div class="org"><b data-en="FISHKA, Pet &amp; Fishing Store">FISHKA, Market Zoologiczno-Wędkarski</b> · Rawicz</div>
         <ul>
-          <li data-en="Manage orders, price lists and supplier data through B2B purchasing platforms.">Obsługuję platformy zakupowe B2B: zamówienia, cenniki i dane od dostawców.</li>
-          <li data-en="Compare supplier offers and work with orders, price lists and stock records.">Porównuję oferty dostawców oraz pracuję z zamówieniami, cennikami i stanami magazynowymi.</li>
-          <li data-en="Assist customers and liaise with suppliers by phone, email and in person.">Obsługuję klientów i dostawców — telefonicznie, mailowo i bezpośrednio.</li>
+          <li data-en="Order goods on B2B purchasing platforms, issue and receive invoices.">Zamawiam towar na platformach zakupowych B2B, wystawiam i&nbsp;przyjmuję faktury.</li>
+          <li data-en="Keep track of stock and decide what to order and when, so that products do not run out.">Pilnuję stanów magazynowych i sam decyduję, co i kiedy zamówić, żeby towaru nie zabrakło.</li>
+          <li data-en="Compare supplier offers, set purchase prices and margins, and prepare summaries in Excel.">Porównuję oferty dostawców, ustalam ceny zakupu i marże, przygotowuję zestawienia w Excelu.</li>
+          <li data-en="Assist customers and liaise with suppliers by phone, email and in person.">Obsługuję klientów i&nbsp;kontaktuję się z&nbsp;dostawcami: osobiście, telefonicznie i&nbsp;mailowo.</li>
+        </ul>
+      </div>
+
+      <div class="item job">
+        <div class="item-h">
+          <div class="role"><span data-en="IT Department Intern">Stażysta, Dział IT</span><span class="when" data-en="2025 · internship, 3 months">2025 · staż, 3 miesiące</span></div>
+        </div>
+        <div class="org"><b>Leszczyńska Fabryka Pomp</b> · Leszno</div>
+        <ul>
+          <li data-en="With the help of AI tools, built a desktop application to monitor printers and toner usage and record computer cleaning dates. The company started using it.">Z&nbsp;pomocą narzędzi AI stworzyłem aplikację desktopową, która monitoruje drukarki i&nbsp;zużycie tonerów oraz zapisuje daty czyszczenia komputerów. Firma zaczęła z&nbsp;niej korzystać.</li>
+          <li data-en="Designed a website in Figma. People at the company liked it, but it stayed at the design stage.">Zaprojektowałem w&nbsp;Figmie stronę internetową. Projekt spodobał się w&nbsp;firmie, ale nie został wdrożony.</li>
+          <li data-en="Helped users with technical problems, set up workstations and helped maintain IT and network infrastructure.">Pomagałem użytkownikom rozwiązywać problemy techniczne, konfigurowałem stanowiska i pracowałem przy utrzymaniu infrastruktury IT oraz sieci.</li>
+          <li data-en="Helped employees use the ERP system and entered data into it.">Pomagałem pracownikom w&nbsp;obsłudze systemu ERP i&nbsp;wprowadzałem do niego dane.</li>
         </ul>
       </div>
     </div>
@@ -230,13 +386,16 @@
       <div class="edu">
         <div class="item">
           <div class="item-h">
-            <div class="role"><span class="when" data-en="2026–present · in progress">2026–obecnie · w toku</span><span data-en="Computer Science — Artificial Intelligence &amp; Machine Learning">Informatyka — sztuczna inteligencja i uczenie maszynowe</span></div>
+            <div class="role"><span data-en="Computer Science, Artificial Intelligence &amp; Machine Learning">Informatyka, sztuczna inteligencja i uczenie maszynowe</span><span class="when" data-en="2026–present · in progress">2026–obecnie · w toku</span></div>
           </div>
           <div class="org" data-en="Merito University Wrocław · Master’s degree, part-time">Uniwersytet Merito we Wrocławiu · studia II stopnia (magisterskie), niestacjonarne</div>
+          <ul>
+            <li data-en="Six-person project: deployed a model on a Raspberry Pi 4 that recognised all 52 playing cards in a test.">Projekt 6-osobowy: wdrożyłem na Raspberry Pi 4 model, który w&nbsp;teście rozpoznał wszystkie 52 karty do gry.</li>
+          </ul>
         </div>
         <div class="item">
           <div class="item-h">
-            <div class="role"><span class="when" data-en="2022–2026 · completed">2022–2026 · ukończone</span><span data-en="Computer Science — Network Security">Informatyka — bezpieczeństwo sieci informatycznych</span></div>
+            <div class="role"><span data-en="Computer Science, Network Security">Informatyka, bezpieczeństwo sieci informatycznych</span><span class="when" data-en="2022–2026 · completed">2022–2026 · ukończone</span></div>
           </div>
           <div class="org" data-en="Merito University Poznań · Bachelor’s degree, part-time">Uniwersytet Merito w Poznaniu · studia I stopnia, niestacjonarne</div>
         </div>
@@ -248,28 +407,30 @@
     <div>
       <h2 data-en="Skills">Umiejętności</h2>
 <dl class="skl">
-<dt>SQL</dt><dd>SQL · MySQL</dd>
-<dt>Microsoft 365</dt><dd data-en="Very good working knowledge. Excel for price lists and supplier data.">Bardzo dobra znajomość. Excel w pracy z cennikami i danymi dostawców.</dd>
-<dt data-en="AI tools">Narzędzia AI</dt><dd data-en="Information analysis, learning, and AI-assisted website and application development.">Analiza informacji, nauka i tworzenie stron oraz aplikacji z pomocą AI.</dd>
-<dt data-en="IT support">Wsparcie IT</dt><dd data-en="Helpdesk · workstation setup · hardware · networks · ERP systems.">Helpdesk · konfiguracja stanowisk · sprzęt · sieci · systemy ERP.</dd>
+<dt data-en="AI tools">Narzędzia AI</dt><dd>Claude Code · ChatGPT · GitHub Copilot · Cursor · Antigravity.</dd>
+<dt data-en="Language models">Modele językowe</dt><dd data-en="OpenAI API: reading data from receipts and screenshots, semantic search, RAG.">API OpenAI: odczyt danych z paragonów i zrzutów ekranu, wyszukiwanie semantyczne, RAG.</dd>
+<dt data-en="Machine learning">Uczenie maszynowe</dt><dd>Python · scikit-learn · PyTorch · Keras · YOLOv8 · Jupyter.</dd>
+<dt>SQL</dt><dd>SQL · MySQL · PostgreSQL.</dd>
+<dt>Excel</dt><dd data-en="Pivot tables · VLOOKUP · IF · SUMIF · charts.">Tabele przestawne · WYSZUKAJ.PIONOWO · JEŻELI · SUMA.JEŻELI · wykresy.</dd>
+<dt>Microsoft 365</dt><dd data-en="Very good working knowledge, used every day.">Znam bardzo dobrze, używam codziennie.</dd>
+<dt data-en="IT support">Wsparcie IT</dt><dd data-en="Helpdesk · workstation setup · hardware · networks · ERP systems · Linux (desktop environment).">Helpdesk · konfiguracja stanowisk · sprzęt · sieci · systemy ERP · Linux (środowisko graficzne).</dd>
 <dt data-en="Web &amp; design">Web i projektowanie</dt><dd>Figma · HTML · CSS · JavaScript · Git · GitHub.</dd>
-<dt data-en="Currently learning">W trakcie nauki</dt><dd>Power BI · Python.</dd>
+<dt data-en="Currently learning">W trakcie nauki</dt><dd>Power BI · Power Query · Python.</dd>
 </dl>
     </div>
   </section>
 
-  <section class="row"><div><h2 data-en="Languages &amp; licences">Języki i uprawnienia</h2><p data-en="Polish — native &amp;nbsp;·&amp;nbsp; English — B2 &amp;nbsp;·&amp;nbsp; Category B driving licence">Polski — ojczysty &nbsp;·&nbsp; Angielski — B2 &nbsp;·&nbsp; Prawo jazdy kat. B</p></div></section>
+  <section class="row"><div><h2 data-en="Languages &amp; licences">Języki i uprawnienia</h2><p data-en="Polish: native &amp;nbsp;·&amp;nbsp; English: B2 &amp;nbsp;·&amp;nbsp; Category B driving licence">Polski: ojczysty &nbsp;·&nbsp; Angielski: B2 &nbsp;·&nbsp; Prawo jazdy kat. B</p></div></section>
 
   <div class="rodo">
-    <p data-en="I consent to the processing of the personal data contained in this CV that go beyond the scope set out in Article 22¹ § 1 of the Polish Labour Code — in particular my image (photograph) and information about my interests — by a prospective employer or other entity conducting recruitment, to whom I have voluntarily provided this document or who has downloaded it from my website, for the purpose of carrying out the recruitment process for the position I am applying for (Article 6(1)(a) GDPR). I provide these data voluntarily and on my own initiative; I may withdraw my consent at any time by contacting the controller, and such withdrawal does not affect the lawfulness of processing carried out before the withdrawal (Article 7(3) GDPR).">Wyrażam zgodę na przetwarzanie moich danych osobowych zawartych w&nbsp;niniejszym CV wykraczających poza zakres określony w&nbsp;art.&nbsp;22¹ §&nbsp;1 Kodeksu pracy — w&nbsp;szczególności mojego wizerunku (zdjęcia) oraz informacji o&nbsp;zainteresowaniach — przez potencjalnego pracodawcę lub inny podmiot prowadzący rekrutację, któremu dobrowolnie przekazałem ten dokument albo który pobrał go z&nbsp;mojej strony internetowej, w&nbsp;celu przeprowadzenia procesu rekrutacji na stanowisko, na które aplikuję (art.&nbsp;6 ust.&nbsp;1 lit.&nbsp;a&nbsp;RODO). Dane te podaję dobrowolnie i&nbsp;z&nbsp;własnej inicjatywy; zgodę mogę wycofać w&nbsp;każdym czasie, kontaktując się z&nbsp;administratorem, a&nbsp;wycofanie zgody nie wpływa na zgodność z&nbsp;prawem przetwarzania dokonanego przed jej wycofaniem (art.&nbsp;7 ust.&nbsp;3 RODO).</p>
-    <p data-en="I further give my separate and voluntary consent to the processing of the personal data contained in this CV by the entity that received or downloaded it, also for the purposes of future recruitment processes conducted by that entity, for a period no longer than 12 months from the date the document was received or downloaded (Article 6(1)(a) GDPR). This consent is independent of my consent for the current recruitment and may be withdrawn at any time.">Wyrażam ponadto odrębną i&nbsp;dobrowolną zgodę na przetwarzanie moich danych osobowych zawartych w&nbsp;tym CV przez podmiot, który je otrzymał lub pobrał, także na potrzeby przyszłych procesów rekrutacyjnych prowadzonych przez ten podmiot, przez okres nie dłuższy niż 12&nbsp;miesięcy od dnia otrzymania lub pobrania dokumentu (art.&nbsp;6 ust.&nbsp;1 lit.&nbsp;a&nbsp;RODO). Zgoda ta jest niezależna od zgody na bieżącą rekrutację i&nbsp;mogę ją wycofać w&nbsp;każdym czasie.</p>
+    <p data-en="I consent to the processing of the personal data in this CV that go beyond the scope of Article 22¹ § 1 of the Polish Labour Code, in particular my image (photograph), by an employer or other entity conducting recruitment that received this document from me or downloaded it from my website, for the purpose of recruitment for the position I am applying for (Article 6(1)(a) GDPR).">Wyrażam zgodę na przetwarzanie moich danych osobowych z&nbsp;tego CV wykraczających poza zakres określony w&nbsp;art.&nbsp;22¹ §&nbsp;1 Kodeksu pracy, w&nbsp;szczególności wizerunku (zdjęcia), przez pracodawcę lub inny podmiot prowadzący rekrutację, który otrzymał ten dokument ode mnie albo pobrał go z&nbsp;mojej strony internetowej, w&nbsp;celu rekrutacji na stanowisko, na które aplikuję (art.&nbsp;6 ust.&nbsp;1 lit.&nbsp;a&nbsp;RODO).</p>
+    <p data-en="I also give separate consent to the processing of the data in this CV by the same entity in its future recruitment processes, for no longer than 12 months from the date the document was received or downloaded (Article 6(1)(a) GDPR). I provide these data voluntarily. I may withdraw each consent at any time, which does not affect the lawfulness of earlier processing (Article 7(3) GDPR).">Wyrażam też odrębną zgodę na przetwarzanie danych z&nbsp;tego CV przez ten sam podmiot w&nbsp;jego przyszłych rekrutacjach, nie dłużej niż przez 12&nbsp;miesięcy od dnia otrzymania lub pobrania dokumentu (art.&nbsp;6 ust.&nbsp;1 lit.&nbsp;a&nbsp;RODO). Dane podaję dobrowolnie. Każdą ze zgód mogę wycofać w&nbsp;dowolnym momencie, co nie wpływa na zgodność z&nbsp;prawem wcześniejszego przetwarzania (art.&nbsp;7 ust.&nbsp;3 RODO).</p>
   </div>
 
 </div>
 
 <script>
-/* PL domyślnie; ?lang=en podmienia treść. Ten sam mechanizm co na stronie
-   (data-en), więc obie wersje językowe żyją w JEDNYM pliku źródłowym. */
+
 (function(){
   if(new URLSearchParams(location.search).get('lang') !== 'en') return;
   document.querySelectorAll('[data-en]').forEach(function(el){

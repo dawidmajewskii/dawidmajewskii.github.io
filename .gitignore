@@ -1,24 +1,26 @@
-# kopie CV pobrane z przeglądarki — właściwe CV generuje się do CV/ z cv.html
-Img/CV_Dawid_Majewski*.pdf
-
-# śmieci systemowe
+# Local environment and tool state.
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.claude/
+.idea/
+.vscode/
+node_modules/
 Thumbs.db
 desktop.ini
 .DS_Store
 
-# CV pisane pod KONKRETNĄ ofertę nie mogą trafić do publicznego repo — reguła
-# powyżej łapała je tylko wewnątrz Img/, więc ten sam plik zapisany do korzenia
-# wchodził do commita. Odwracamy domyślność: żaden PDF ani plik cv-* nie wchodzi,
-# dopóki nie zostanie wpuszczony imiennie.
+# Personal application drafts and PDF build staging.
 *.pdf
 !CV/CV_Dawid_Majewski.pdf
 !CV/CV_Dawid_Majewski_EN.pdf
+CV/cv-build-*/
 cv-*.html
 list-*.html
 
-# oryginały zdjęć: portrait_prep.py czyta Img/Dawid_Majewski.jpg z DYSKU,
-# ale wersja 1,4 MB z EXIF-em nie ma czego szukać pod publicznym adresem
+# Private portrait source and unused original duplicate.
 Img/Dawid_Majewski.jpg
-
-# bajt w bajt duplikat hardware.jpg, nieuzywany przez zadna strone
 Img/Zdjęcie_Puszki.jpg

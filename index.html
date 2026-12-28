@@ -2,630 +2,42 @@
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dawid Majewski — Informatyka</title>
-<meta name="description" content="Dawid Majewski — student informatyki (specjalizacja AI) z doświadczeniem w helpdesku, infrastrukturze IT, sieciach i systemach ERP.">
+<meta name="description" content="Student informatyki i stażysta w dziale IT. Automatyzacja, AI, SQL, Excel i obsługa klientów. Chcę pracować w konsultingu IT i przy wdrażaniu systemów.">
 <link rel="canonical" href="https://dawidmajewskiit.pl/">
-<!-- hreflang wskazuje na ?lang=en, bo dopiero od teraz wersja angielska MA adres.
-     Wcześniej język siedział wyłącznie w localStorage: przekład 103 elementów
-     istniał, ale nie dało się go ani wysłać linkiem, ani zaindeksować. -->
+
 <link rel="alternate" hreflang="pl" href="https://dawidmajewskiit.pl/">
-<link rel="alternate" hreflang="en" href="https://dawidmajewskiit.pl/?lang=en">
+<link rel="alternate" hreflang="en" href="https://dawidmajewskiit.pl/en/">
 <link rel="alternate" hreflang="x-default" href="https://dawidmajewskiit.pl/">
-<!-- Open Graph: portfolio rozsyła się WKLEJAJĄC LINK — na LinkedInie, w Slacku, w mailu.
-     Bez tych tagów scraper nie ma czego pokazać i wychodzi szary prostokąt z gołym URL-em
-     obok cudzych kart z podglądem. og:image MUSI być adresem bezwzględnym: scrapery nie
-     rozwiązują ścieżek względnych. Tytuł i opis są PRZEPISANE z <title>/<meta description>,
-     żeby podgląd nie obiecywał niczego, czego nie mówi sama strona. -->
+
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://dawidmajewskiit.pl/">
 <meta property="og:site_name" content="dawidmajewskiit.pl">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:title" content="Dawid Majewski — Informatyka">
-<meta property="og:description" content="Student informatyki (specjalizacja AI) z doświadczeniem w helpdesku, infrastrukturze IT, sieciach i systemach ERP.">
-<meta property="og:image" content="https://dawidmajewskiit.pl/Img/og-home.jpg">
+<meta property="og:description" content="Student informatyki i stażysta w dziale IT. Automatyzacja, AI, SQL, Excel i obsługa klientów. Chcę pracować w konsultingu IT i przy wdrażaniu systemów.">
+<meta property="og:image" data-en-content="https://dawidmajewskiit.pl/Img/og-home-en.jpg" content="https://dawidmajewskiit.pl/Img/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Dawid Majewski — informatyka, ERP, AI">
+<meta property="og:image:alt" data-en-content="Dawid Majewski — IT support, AI tools and databases" content="Dawid Majewski — wsparcie IT, narzędzia AI i bazy danych">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Favikona inline: zero dodatkowego zapytania i zero pliku do zgubienia.
-     Kolory to --paper i --amber ze strony; # musi być zapisane jako %23. -->
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23F7F5F1'/><text x='32' y='45' font-family='ui-monospace,monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%2396590E'>DM</text></svg>">
-<meta name="theme-color" content="#F7F5F1">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    /* Neutralne powierzchnie i stonowany bursztynowy akcent. */
-    --ink:#F5F6F8;
-    --panel:#FFFFFF;
-    --panel-2:#F0F2F5;
-    --mat:#FFFFFF;
-    --line:#E2E6EB;
-    --line-strong:#D5DBE3;
-    --sep:#5C6873;
-    --text:#202A32;
-    --muted:#52606C;
-    --muted-2:#5C6873;
-    --amber:#966019;
-    --amber-hover:#774A11;
-    --amber-line:#966019;
-    --amber-soft:rgba(150,96,25,.08);
-    --mint:#0E7351;
-    --mint-line:#12916B;
-    --mint-soft:rgba(18,145,107,.08);
-    --radius-lg:18px;
-    --radius-sm:10px;
-    --sh-1:0 2px 5px rgba(32,42,50,.025),0 8px 24px rgba(32,42,50,.045);
-    --sh-2:0 4px 10px rgba(32,42,50,.04),0 12px 30px rgba(32,42,50,.06);
 
-    --display:"Bricolage Grotesque",system-ui,sans-serif;
-    --body:"IBM Plex Sans",system-ui,sans-serif;
-    --mono:"IBM Plex Mono",ui-monospace,monospace;
-    --maxw:1200px;
-  }
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='10' fill='%23F5F6F8'/><text x='32' y='45' font-family='ui-monospace,monospace' font-size='30' font-weight='700' text-anchor='middle' fill='%23966019'>DM</text></svg>">
+<meta name="theme-color" content="#F5F6F8">
+<link rel="stylesheet" href="./assets/index.css">
 
-  /* ===== WYSPA CIEMNA: chrom nad materiałem, nie nad stroną =====
-     .feat-media jest ciemna DLATEGO, CO ZAWIERA (zdjęcie/wideo), a nie z powodu
-     motywu. Lokalne tokeny sprawiają, że .rec, .play, .pgloss i .corner
-     zachowują oryginalne, jasne wartości BEZ ANI JEDNEJ zmiany w ich regułach. */
-  .feat-media{
-    --text:#E7EDEB;
-    --muted:#8FA8A5;
-    --muted-2:#7E9490;
-    --line:rgba(180,214,210,.14);
-    --line-strong:rgba(180,214,210,.24);
-    --amber:#F0A63C;
-    --amber-line:#F0A63C;
-    --amber-hover:#F0A63C;
-    --mint:#57D4A8;
-    --mint-line:#57D4A8;
-  }
-
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:var(--body);
-    background:var(--ink);
-    color:var(--text);
-    line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none}
-  ::selection{background:var(--amber);color:#fff}
-
-  /* ---------- nawigacja ---------- */
-  .console{
-    position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1.5rem;
-    padding:.9rem clamp(1rem,4vw,3rem);background:var(--panel);
-    border-bottom:1px solid var(--line);color:var(--muted);font-size:.92rem;
-  }
-  .console .brand{font-size:1.2rem;font-weight:600;white-space:nowrap;color:var(--text)}
-  .console .brand span{color:var(--amber);padding:0 .25rem}
-  .console nav{margin-left:auto;display:flex;gap:clamp(.8rem,1.5vw,1.5rem)}
-  .console nav a{white-space:nowrap;transition:color .2s}
-  .console nav a:hover,.console nav a:focus-visible{color:var(--amber)}
-  .lang-toggle{
-    font:inherit;flex-shrink:0;background:var(--panel);border:1px solid var(--line-strong);
-    color:var(--muted);padding:.45rem .65rem;border-radius:var(--radius-sm);cursor:pointer;
-    display:inline-flex;gap:.35rem;align-items:center;min-height:44px;
-  }
-  .lang-toggle .active{color:var(--amber);font-weight:600}
-  @media(max-width:1100px){
-    .console{flex-wrap:wrap;gap:.6rem 1rem;padding:.65rem 1.25rem}
-    .lang-toggle{margin-left:auto}
-    .console nav{order:3;flex-basis:100%;margin:0;overflow-x:auto;gap:1.3rem;padding:.3rem 0}
-    .console nav a{padding:.35rem 0}
-  }
-
-  /* ---------- layout shell ---------- */
-  main{position:relative;z-index:1}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
-  section{scroll-margin-top:70px}
-
-  .eyebrow{
-    font-family:var(--mono);font-size:.72rem;letter-spacing:.28em;
-    text-transform:uppercase;color:var(--amber);
-    display:inline-flex;align-items:center;gap:.6rem;
-  }
-  .eyebrow::before{content:"";width:26px;height:1px;background:var(--amber);display:inline-block}
-
-  /* ---------- hero ---------- */
-  .hero{
-    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4rem);
-    align-items:center;
-    padding-top:clamp(3.5rem,9vw,7rem);padding-bottom:clamp(3rem,7vw,5rem);
-  }
-  .hero h1{
-    font-family:var(--display);
-    font-weight:750;
-    font-size:clamp(3.2rem,10vw,7rem);
-    line-height:.92;letter-spacing:-.02em;
-    margin:1.3rem 0 1.4rem;
-  }
-  .hero h1 .last{color:var(--muted);display:block}
-  .thesis{font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--muted);max-width:34ch;margin-bottom:2rem}
-  .thesis b{color:var(--text);font-weight:600}
-  .chips{display:flex;flex-wrap:wrap;gap:.6rem}
-  .chip{
-    font-family:var(--mono);font-size:.8rem;
-    display:inline-flex;align-items:center;gap:.5rem;
-    padding:.5rem .85rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);
-    color:var(--text);transition:border-color .2s,color .2s,background .2s;
-  }
-  .chip svg{width:14px;height:14px;stroke:var(--amber);fill:none;stroke-width:1.6}
-  .chip:hover,.chip:focus-visible{border-color:var(--amber);background:var(--amber-soft)}
-  /* PEŁNE wypełnienie: bursztyn na washu dawał tylko 4.74:1, a to najważniejsze
-     CTA na stronie. Solid = 5.63:1. Hover CIEMNIEJE — na jasnej stronie hover
-     w stronę tła czyta się jako „nieaktywne". */
-  .chip-dl{border-color:var(--amber);background:var(--amber);color:#fff}
-  .chip-dl svg{stroke:#fff}
-  .chip-dl:hover,.chip-dl:focus-visible{background:var(--amber-hover);border-color:var(--amber-hover);color:#fff}
-  .chip-dl:hover svg,.chip-dl:focus-visible svg{stroke:#fff}
-  .chip svg.brand,.btn svg.brand,.foot-links svg.brand{fill:currentColor;stroke:none}
-
-  /* status panel */
-  .panel{
-    border:1px solid var(--line-strong);border-radius:var(--radius-lg);
-    background:var(--panel);
-    overflow:hidden;
-    box-shadow:var(--sh-1);
-  }
-  .panel-head{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:.7rem .95rem;border-bottom:1px solid var(--line);
-    font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-2);
-  }
-  .panel-head .live{display:inline-flex;align-items:center;gap:.45rem;color:var(--mint)}
-  .pulse{width:8px;height:8px;border-radius:50%;background:var(--mint-line);position:relative}
-
-  .mod{
-    display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem;
-    padding:.72rem .95rem;border-bottom:1px solid var(--line);
-    font-size:.9rem;
-  }
-  .mod:last-child{border-bottom:0}
-  .mod .idx{font-family:var(--mono);font-size:.66rem;color:var(--muted-2);letter-spacing:.08em}
-  .mod .name{font-weight:500}
-  .mod .tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;color:var(--muted-2);text-transform:uppercase;text-align:right}
-  .mod.main .idx{color:var(--amber)}
-  .mod.main .tag{color:var(--amber)}
-
-  /* ---------- sections ---------- */
-  .sec{padding:clamp(3rem,7vw,5.5rem) 0;border-top:1px solid var(--line)}
-  .sec-head{display:flex;align-items:baseline;gap:1rem;margin-bottom:2.6rem;flex-wrap:wrap}
-  .sec-head .idx{font-family:var(--mono);font-size:.78rem;color:var(--muted-2);letter-spacing:.1em}
-  .sec-head h2{font-family:var(--display);font-weight:650;font-size:clamp(1.7rem,3.4vw,2.4rem);letter-spacing:-.01em}
-
-  .about{max-width:62ch;font-size:clamp(1.05rem,1.5vw,1.22rem);color:var(--muted)}
-  /* Do tej pory .about miało tylko .lead + JEDEN akapit, więc odstęp między akapitami
-     nigdy nie był potrzebny — przy drugim skleiłyby się w jeden blok. Marginesy
-     sąsiadujących bloków się zlewają, więc 1.4rem pod .lead zostaje bez zmian. */
-  .about p+p{margin-top:1rem}
-  .about b{color:var(--text);font-weight:600}
-  .about .lead{font-size:clamp(1.25rem,2.2vw,1.6rem);line-height:1.4;color:var(--text);margin-bottom:1.4rem;font-weight:500}
-  .about .lead .amber{color:var(--amber)}
-
-  /* ---------- portret ---------- */
-  .about-grid{
-    display:grid;grid-template-columns:minmax(0,1fr) 300px;
-    column-gap:clamp(2rem,5vw,3.5rem);
-    row-gap:0;                 /* NIE `gap`: .sec-head ma margin-bottom:2.6rem,
-                                  a odstępy gridu nie zlewają się z marginesami —
-                                  row-gap zrobiłby w sekcji 01 przerwę ~98px
-                                  zamiast 42px jak w sekcjach 02–05. */
-    align-items:start;
-  }
-  .about-grid .sec-head{grid-column:1/-1}
-
-  .id-card{
-    margin:0;border:1px solid var(--line-strong);border-radius:var(--radius-lg);overflow:hidden;
-    background:var(--panel);
-    box-shadow:var(--sh-1);
-    transition:border-color .25s ease,box-shadow .25s ease;
-  }
-  .id-card:hover{
-    border-color:var(--amber-line);
-    box-shadow:var(--sh-2);            /* poświata bursztynowa USUNIĘTA */
-  }
-
-  .id-frame{position:relative;overflow:hidden;background:var(--panel)}
-  .id-frame picture{display:block}
-  .id-frame img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
-
-
-  /* experience timeline */
-  .timeline{display:flex;flex-direction:column;gap:0}
-  .job{
-    display:grid;grid-template-columns:auto 1fr;gap:1.6rem;
-    padding:1.8rem 0;border-top:1px solid var(--line);position:relative;
-  }
-  .job:first-child{border-top:0;padding-top:0}
-  .rail{display:flex;flex-direction:column;align-items:center;padding-top:.35rem}
-  .rail .st{width:12px;height:12px;border-radius:50%;border:2px solid var(--muted-2)}
-  .rail .st.active{border-color:var(--mint-line);background:var(--mint-line)}   /* POŚWIATA USUNIĘTA:
-      sygnałem jest teraz WYPEŁNIONA mięta vs pusty grafitowy pierścień — mocniejsze niż bloom */
-  .rail .stem{width:1px;flex:1;background:var(--line);margin-top:.5rem;min-height:20px}
-  .job-body .meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;color:var(--muted-2);text-transform:uppercase;margin-bottom:.5rem;display:flex;gap:.9rem;flex-wrap:wrap}
-  .job-body .meta .now{color:var(--mint)}
-  .job-body h3{font-family:var(--display);font-weight:600;font-size:clamp(1.15rem,2.2vw,1.45rem);letter-spacing:-.01em}
-  .job-body .co{color:var(--amber);font-weight:600;font-size:.98rem;margin:.15rem 0 1rem;font-family:var(--body)}
-  .job-body ul{list-style:none;display:flex;flex-direction:column;gap:.5rem;max-width:60ch}
-  .job-body li{position:relative;padding-left:1.4rem;color:var(--muted);font-size:.97rem}
-  .job-body li::before{content:"›";position:absolute;left:0;color:var(--amber);font-family:var(--mono)}
-
-  /* education */
-  .edu{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
-  .edu-card{
-    border:1px solid var(--line-strong);border-radius:var(--radius-lg);padding:1.5rem;
-    background:var(--panel);transition:border-color .25s,transform .25s;
-  }
-  .edu-card .yr{font-family:var(--mono);font-size:.74rem;color:var(--amber);letter-spacing:.08em}
-  .edu-card h3{font-family:var(--display);font-weight:600;font-size:1.18rem;margin:.7rem 0 .35rem;line-height:1.15}
-  .edu-card .prog{color:var(--text);font-weight:500;font-size:.95rem}
-  .edu-card .spec{color:var(--muted);font-size:.9rem;margin-top:.2rem}
-  .edu-card .lvl{font-family:var(--mono);font-size:.68rem;color:var(--muted-2);text-transform:uppercase;letter-spacing:.08em;margin-top:.9rem;padding-top:.9rem;border-top:1px solid var(--line)}
-
-  /* projects */
-  .proj-group{margin-bottom:2.4rem}
-  .proj-group:last-child{margin-bottom:0}
-  .grp-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-2);
-    display:flex;align-items:center;gap:.9rem;margin-bottom:1.2rem}
-  .grp-label::after{content:"";flex:1;height:1px;background:var(--line)}
-  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem}
-  .proj{position:relative;border:1px solid var(--line-strong);border-radius:var(--radius-lg);padding:1.5rem;
-    background:var(--panel);
-    display:flex;flex-direction:column}
-  .proj h3{font-family:var(--display);font-weight:600;font-size:1.2rem;letter-spacing:-.01em;margin:.9rem 0 .5rem;padding-right:5.5rem}
-  .proj p{color:var(--muted);font-size:.94rem;flex:1}
-  .pstatus{position:absolute;top:1.5rem;right:1.5rem;font-family:var(--mono);font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;
-    padding:.28rem .55rem;border-radius:var(--radius-sm);border:1px solid var(--line-strong);color:var(--muted-2)}
-  .pstatus.live{color:var(--mint);border-color:var(--mint-line);background:var(--mint-soft)}
-  .ptags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
-  .ptags span{font-family:var(--mono);font-size:.72rem;padding:.28rem .55rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--muted)}
-  .plink{font-family:var(--mono);font-size:.78rem;color:var(--amber);margin-top:1.1rem;align-self:flex-start;
-    border-bottom:1px solid transparent;transition:border-color .2s}
-  .plink:hover,.plink:focus-visible{border-color:var(--amber)}
-
-  /* featured project (flagship) */
-  .feat{
-    display:grid;grid-template-columns:.92fr 1.08fr;gap:0;
-    border:1px solid var(--line-strong);border-radius:var(--radius-lg);overflow:hidden;
-    background:var(--panel);
-    box-shadow:var(--sh-1);
-  }
-  /* ZOSTAJE CIEMNA — to kaseta pod zdjęciem/wideo, ciemna z FIZYKI, nie z motywu.
-     Blok tokenów na tym samym selektorze (u góry pliku) sprawia, że .rec, .play,
-     .pgloss i .corner poniżej działają bez ANI JEDNEJ zmiany. */
-  .feat-media{position:relative;display:block;background:#0E1A1F;overflow:hidden;min-height:240px}
-  .feat-media video,.feat-media img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;display:block}
-  /* hardware.jpg to Raspberry Pi w BIAŁEJ obudowie: jasny bursztyn na białych pikselach
-     to 2.02:1 — błąd obecny już w motywie ciemnym. Ciemna otoczka daje 7.06:1 na
-     DOWOLNYM pikselu. box-shadow:inset by tu nie zadziałał: <img>/<video> mają
-     object-fit:cover, a cień wewnętrzny maluje się POD treścią elementu zastąpionego. */
-  .feat-media .corner{position:absolute;width:20px;height:20px;border:2px solid var(--amber);z-index:3;pointer-events:none;
-    filter:drop-shadow(0 0 2px rgba(6,20,26,.9))}
-  .feat-media .corner.tl{top:12px;left:12px;border-right:0;border-bottom:0}
-  .feat-media .corner.tr{top:12px;right:12px;border-left:0;border-bottom:0}
-  .feat-media .corner.bl{bottom:12px;left:12px;border-right:0;border-top:0}
-  .feat-media .corner.br{bottom:12px;right:12px;border-left:0;border-top:0}
-  .feat-media .rec{position:absolute;top:16px;left:16px;z-index:4;font-family:var(--mono);font-size:.62rem;
-    letter-spacing:.12em;text-transform:uppercase;color:var(--amber);background:rgba(6,20,26,.72);
-    border:1px solid var(--line);border-radius:var(--radius-sm);padding:.28rem .5rem;backdrop-filter:blur(4px)}
-  .feat-media .rec::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
-    background:var(--amber);margin-right:.4rem;vertical-align:middle;}
-  .feat-media .play{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none}
-  .feat-media .play span{width:56px;height:56px;border-radius:50%;background:rgba(6,20,26,.5);
-    border:1px solid var(--line-strong);display:grid;place-items:center;backdrop-filter:blur(4px);
-    transition:transform .25s,background .25s}
-  .feat-media .play svg{width:20px;height:20px;fill:var(--text);margin-left:3px;transition:fill .25s}
-  .feat:hover .feat-media .play span{transform:scale(1.08);background:rgba(240,166,60,.92)}
-  .feat:hover .feat-media .play svg{fill:#101a12}
-  .feat-media .pgloss{position:absolute;left:0;right:0;bottom:16px;z-index:4;text-align:center;
-    font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--text);pointer-events:none;text-shadow:0 1px 8px rgba(0,0,0,.7)}
-  .feat-body{padding:clamp(1.4rem,2.6vw,2.1rem);display:flex;flex-direction:column}
-  .feat-eyebrow{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--mint);display:inline-flex;align-items:center;gap:.5rem}
-  .feat-eyebrow .d{width:7px;height:7px;border-radius:50%;background:var(--mint)}
-  .feat-body h3{font-family:var(--display);font-weight:650;font-size:clamp(1.3rem,2.4vw,1.7rem);
-    letter-spacing:-.01em;margin:.7rem 0 .55rem}
-  .feat-body>p{color:var(--muted);font-size:.96rem;max-width:52ch}
-  .feat-metrics{display:flex;flex-wrap:wrap;gap:1.4rem;margin:1.25rem 0 .1rem}
-  .feat-metrics .fm{display:flex;flex-direction:column}
-  .feat-metrics .fm b{font-family:var(--display);font-weight:700;font-size:1.25rem;letter-spacing:-.02em;color:var(--text)}
-  .feat-metrics .fm span{font-family:var(--mono);font-size:.6rem;text-transform:uppercase;
-    letter-spacing:.06em;color:var(--muted-2);margin-top:.2rem}
-  .feat-body .ptags{margin-top:1.1rem}
-  .feat-cta{margin-top:auto;padding-top:1.35rem}
-  .btn-case{display:inline-flex;align-items:center;gap:.55rem;font-family:var(--mono);font-size:.82rem;
-    background:var(--amber);color:#fff;font-weight:600;padding:.72rem 1.2rem;border-radius:var(--radius-sm);transition:all .2s}
-  .btn-case:hover,.btn-case:focus-visible{background:var(--amber-hover);transform:translateY(-2px)}
-  .btn-case svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2}
-  @media(max-width:760px){
-    .feat{grid-template-columns:1fr}
-    .feat-media video,.feat-media img{aspect-ratio:16/10}
-  }
-
-  /* skills */
-  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
-  .skill{
-    border:1px solid var(--line);border-radius:var(--radius-lg);padding:1.4rem;background:var(--panel-2);
-    transition:border-color .25s,background .25s;
-  }
-  .skill .k{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:.5rem}
-  .skill .k svg{width:15px;height:15px;stroke:var(--amber);fill:none;stroke-width:1.5}
-  .skill h3{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:.8rem 0 .5rem}
-  .skill p{color:var(--muted);font-size:.92rem}
-  .tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.1rem}
-  .tags span{font-family:var(--mono);font-size:.72rem;padding:.28rem .55rem;border:1px solid var(--line-strong);border-radius:var(--radius-sm);color:var(--muted)}
-
-  .extra{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.6rem;align-items:center;font-family:var(--mono);font-size:.82rem;color:var(--muted)}
-  .extra .lang{display:flex;align-items:center;gap:.6rem}
-  .extra b{color:var(--text);font-weight:600}
-  .extra .sep{color:var(--sep)}   /* --line-strong to HAIRLINE używany jako KOLOR TEKSTU —
-                                     glify „/" to prawdziwy DOM. Stara wartość: 1.50:1. */
-
-  /* zainteresowania */
-  /* .sub — podtytuł sekcji. Istniał w karty.html, w index.html go nie było. */
-  .sec-head .sub{font-family:var(--mono);font-size:.72rem;color:var(--muted-2);letter-spacing:.06em;margin-left:auto}
-  .hobbies{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1.2rem,2.5vw,2rem)}
-  /* Bez tła i bez ramki — tylko linia u góry. Zainteresowania to KONTEKST, nie
-     kompetencja: gdyby dostały taki sam wypełniony kafelek jak sekcja 05, czytałyby
-     się jako równorzędne z Pythonem i ERP. Hairline mówi „to samo pismo, inna waga". */
-  .hobby{border-top:1px solid var(--line-strong);padding-top:1.1rem}
-  /* min-height = dwie linie: „Elektronika i prototypowanie" zawija się, a bez rezerwy
-     miejsca jego <h3> spadałby niżej niż w pozostałych kolumnach i rząd by się rozjeżdżał. */
-  .hobby .k{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;
-    color:var(--amber);display:flex;align-items:center;gap:.5rem;min-height:2.4em;line-height:1.35}
-  .hobby .k svg{width:15px;height:15px;stroke:var(--amber);fill:none;stroke-width:1.5;flex:none}
-  .hobby h3{font-family:var(--display);font-weight:600;font-size:1.06rem;margin:.75rem 0 .45rem;line-height:1.25}
-  .hobby p{color:var(--muted);font-size:.92rem}
-
-  /* contact */
-  .contact{text-align:center;padding:clamp(3.5rem,8vw,6rem) 0}
-  .contact .eyebrow{justify-content:center}
-  .contact h2{font-family:var(--display);font-weight:700;font-size:clamp(2.2rem,6vw,4rem);line-height:1;letter-spacing:-.02em;margin:1.4rem 0}
-  .contact .big{display:inline-block;color:var(--amber);border-bottom:2px solid transparent;transition:border-color .2s}
-  .contact .big:hover,.contact .big:focus-visible{border-color:var(--amber)}
-  .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:2rem}
-  .btn{
-    font-family:var(--mono);font-size:.85rem;letter-spacing:.03em;
-    display:inline-flex;align-items:center;gap:.6rem;
-    padding:.85rem 1.4rem;border-radius:var(--radius-sm);transition:all .2s;
-  }
-  .btn.primary{background:var(--amber);color:#fff;font-weight:600}
-  .btn.primary:hover,.btn.primary:focus-visible{background:var(--amber-hover);transform:translateY(-2px)}
-  .btn.ghost{border:1px solid var(--line-strong);color:var(--text)}
-  .btn.ghost:hover,.btn.ghost:focus-visible{border-color:var(--amber);color:var(--amber)}
-  .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
-
-  footer{border-top:1px solid var(--line);padding:2.5rem 0;font-family:var(--mono);font-size:.68rem;color:var(--muted-2);line-height:1.7}
-  footer .row{display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
-  footer .rodo{max-width:70ch;opacity:1;font-size:.64rem}   /* opacity MNOŻY się na tokenie:
-      .7 x --muted-2 daje 2.85:1 dla paragrafu prawnego 0.64rem. Żadna paleta tego nie naprawi. */
-  .foot-links{display:flex;gap:1.1rem;flex-wrap:wrap}
-  .foot-links a{color:var(--muted);transition:color .2s}
-  .foot-links a:hover,.foot-links a:focus-visible{color:var(--amber)}
-
-  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:var(--radius-sm)}
-  /* .feat ma overflow:hidden (kaseta z zaokrąglonym rogiem), więc pierścień fokusa
-     rysowany NA ZEWNĄTRZ zostaje odcięty i link do case study wygląda przy tabowaniu
-     na nieaktywny. Dla tego jednego elementu rysujemy go DO ŚRODKA. */
-  .feat-media:focus-visible{outline-offset:-4px}
-
-  /* Spójne powierzchnie i proporcje zaakceptowanej makiety. */
-  .hero{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2.5rem;padding-top:4rem;padding-bottom:3.5rem}
-  .hero h1{font-size:clamp(3.2rem,7.3vw,6rem);line-height:1.02;margin:1.1rem 0 1.4rem}
-  .eyebrow{font-family:var(--body);font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--muted)}
-  .eyebrow::before{display:none}
-  .thesis{max-width:48ch;font-size:1.08rem}
-  .chip{font-family:var(--body);font-size:.85rem;background:var(--panel);min-height:42px;padding:.5rem .7rem}
-  .chip-dl{background:var(--amber)}
-  .chip svg{flex-shrink:0}
-  .panel{padding:.35rem 1.5rem .6rem}
-  .panel-head{font-family:var(--display);font-size:1.35rem;font-weight:650;letter-spacing:0;text-transform:none;color:var(--text);border:0;padding:1rem 0 .9rem}
-  .mod{grid-template-columns:1fr;gap:.15rem;padding:.75rem 0;font-size:1rem}
-  .mod .tag{font-family:var(--body);font-size:.85rem;letter-spacing:0;text-transform:none;text-align:left}
-  .mod.main .tag{color:var(--muted)}
-  .sec{padding:3.5rem 0}
-  .sec-head .idx{display:none}
-  .sec-head h2::after{content:"";display:block;width:40px;height:3px;background:var(--amber);margin-top:.65rem}
-  .about-grid{grid-template-columns:220px minmax(0,1fr) 240px;gap:2.5rem}
-  .about-grid .sec-head{grid-column:auto;margin:0}
-  .about{font-size:1rem}
-  .about .lead{font-size:1.15rem;line-height:1.6;font-weight:400}
-  .about .lead .amber{color:inherit}
-  .timeline{gap:1.2rem}
-  .job,.job:first-child{padding:1.5rem;border:1px solid var(--line-strong);border-radius:var(--radius-lg);background:var(--panel);box-shadow:var(--sh-1)}
-  .edu-card,.proj,.skill{box-shadow:var(--sh-1);background:var(--panel)}
-  .btn.ghost{background:var(--panel)}
-  .btn.primary:hover,.btn.primary:focus-visible,.btn-case:hover,.btn-case:focus-visible{transform:none}
-  .id-card:hover{border-color:var(--line-strong);box-shadow:var(--sh-1)}
-  .chip,.btn{max-width:100%;overflow-wrap:anywhere}
-  section{scroll-margin-top:130px}
-
-  /* Wybór języka dokumentu jest niezależny od języka interfejsu. */
-  .cv-download{position:relative;max-width:100%;text-align:left}
-  .cv-download summary{list-style:none;cursor:pointer;user-select:none}
-  .cv-download summary::-webkit-details-marker{display:none}
-  .cv-download .cv-chevron{width:14px;height:14px;margin-left:.35rem;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
-  .cv-download[open] .cv-chevron{transform:rotate(180deg)}
-  .cv-download[open]{z-index:10}
-  .cv-options{position:absolute;top:calc(100% + .5rem);left:0;min-width:220px;padding:.4rem;background:var(--panel);border:1px solid var(--line-strong);border-radius:var(--radius-sm);box-shadow:var(--sh-2);color:var(--text)}
-  .cv-options a{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:44px;padding:.6rem .75rem;border-radius:6px;font-family:var(--body);font-size:.9rem}
-  .cv-options a span:last-child{font-size:.75rem;color:var(--muted)}
-  .cv-options a:hover,.cv-options a:focus-visible{background:var(--panel-2)}
-  .cta-row .cv-options{top:auto;bottom:calc(100% + .5rem)}
-  @media(max-width:600px){
-    .chips .cv-download{flex-basis:100%}
-    .chips .cv-download summary{width:max-content}
-    .cv-options{min-width:200px}
-    .cta-row .cv-options{left:auto;right:0}
-  }
-  @media print{.cv-download{display:none}}
-
-  /* ---------- responsive ---------- */
-  @media(max-width:860px){
-    .hero{grid-template-columns:1fr}
-    .edu,.skills,.proj-grid{grid-template-columns:1fr}
-    .skills{gap:.9rem}
-    .about-grid{grid-template-columns:1fr;gap:1.5rem}
-    .id-card{width:240px;max-width:100%;margin-top:0}
-    .hobbies{grid-template-columns:1fr 1fr}
-    .sec-head .sub{margin-left:0;flex-basis:100%}   /* inaczej podtytuł ściska nagłówek */
-  }
-  @media(max-width:600px){
-    .hobbies{grid-template-columns:1fr}
-    .job{grid-template-columns:1fr}
-    .rail{flex-direction:row;align-items:center;gap:.6rem;padding-top:0;margin-bottom:.3rem}
-    .rail .stem{display:none}
-  }
-
-  /* Układ pośredni dla tabletów i wygodne cele dotykowe. */
-  .hero > *, .about-grid > *, .skills > *, .edu > *{min-width:0}
-  .console nav a{min-height:44px;display:inline-flex;align-items:center}
-  @media(min-width:601px) and (max-width:1100px){
-    .skills{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .about-grid{grid-template-columns:minmax(0,1fr) 220px;gap:1.5rem 2rem}
-    .about-grid .sec-head{grid-column:1/-1}
-    .id-card{width:220px;margin:0}
-  }
-  @media(max-width:600px){
-    .hero{padding-top:2.5rem;gap:2rem}
-    .sec{padding:2.5rem 0}
-    .sec-head{margin-bottom:1.5rem}
-    .panel{padding:.35rem 1.1rem .6rem}
-    .chip,.btn{min-height:44px}
-    .job,.job:first-child{padding:1.2rem}
-    .contact .btn{justify-content:center}
-  }
-
-  @media(prefers-reduced-motion:reduce){
-    *{animation:none!important;scroll-behavior:auto!important}
-    .reveal{opacity:1;transform:none;transition:none}
-  }
-
-  /* Wyraźniejsza hierarchia portfolio i dopracowane stany interakcji. */
-  @media screen {
-    .console .brand{font-family:var(--display);letter-spacing:-.025em}
-    .console nav a{border-bottom:2px solid transparent}
-    .console nav a[aria-current="location"]{color:var(--text);border-bottom-color:var(--amber)}
-    .hero{padding-top:5rem;padding-bottom:5rem;align-items:center;gap:3.5rem}
-    .hero h1{letter-spacing:-.055em;line-height:.98;margin:1.5rem 0 2rem}
-    .hero h1 .last{font-weight:500}
-    .panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0 1.5rem .8rem;column-gap:1.5rem;border-radius:24px;box-shadow:0 12px 40px -24px rgba(32,42,50,.22)}
-    .panel-head{grid-column:1/-1;padding:1.4rem 0 1rem;font-size:1.15rem}
-    .panel .mod{border-top:1px solid var(--line);border-bottom:0;align-content:start;padding:1rem 0;font-size:.92rem;line-height:1.45}
-    .panel .mod:first-of-type{border-bottom:0}
-    .sec-head h2{letter-spacing:-.035em}
-    .about{line-height:1.8}
-    .about .lead{font-weight:500;line-height:1.65}
-    .about p+p{margin-top:1.3rem}
-    .id-card{box-shadow:0 8px 24px -12px rgba(32,42,50,.2)}
-    .skills{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
-    .skill{display:flex;flex-direction:column;padding:1.8rem;border-color:var(--line);box-shadow:0 3px 12px -8px rgba(32,42,50,.12);transition:border-color .2s,box-shadow .2s}
-    .skill:hover{border-color:var(--line-strong);box-shadow:var(--sh-2)}
-    .skill .k{font-family:var(--body);font-size:.82rem;text-transform:none;letter-spacing:0;color:var(--muted)}
-    .skill h3{font-size:1.3rem;letter-spacing:-.025em;margin:.85rem 0 .7rem}
-    .skill p{font-size:.98rem;line-height:1.7;max-width:55ch}
-    .skill .tags{margin-top:auto;padding-top:1.3rem}
-    .skill .tags span{background:var(--ink);border-color:transparent;font-family:var(--body);font-size:.78rem}
-    .skill:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:2rem}
-    .skill:last-child .k{grid-column:1/-1}
-    .skill:last-child .extra{margin-top:0;align-self:center;font-family:var(--body);gap:.8rem;font-size:.9rem}
-    .feat{border-radius:24px;box-shadow:0 14px 40px -26px rgba(32,42,50,.3)}
-    .feat-body h3{font-size:clamp(1.4rem,2.3vw,1.9rem);line-height:1.2;letter-spacing:-.025em}
-    .feat-eyebrow{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:.8rem;color:var(--muted)}
-    .feat-media .corner,.feat-media .rec{display:none}
-    .feat-metrics{padding:1.2rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);gap:1.5rem}
-    .feat-metrics .fm b{font-size:1.45rem}
-    .grp-label{font-family:var(--body);letter-spacing:0;text-transform:none;font-size:.9rem}
-    .btn-case{font-family:var(--body);font-size:.95rem}
-    .contact h2{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.04em}
-    .contact .cta-row{margin-top:1.6rem}
-    .chip,.btn,.btn-case{transition:background .2s,border-color .2s,color .2s,box-shadow .2s}
-    @media(max-width:1100px){
-      .hero{gap:2rem}
-      .panel{column-gap:1rem;padding-left:1.1rem;padding-right:1.1rem}
-    }
-    @media(max-width:860px){
-      .hero{padding-top:3rem;padding-bottom:3rem}
-      .hero h1{font-size:clamp(3.2rem,12vw,5.5rem)}
-    }
-    @media(max-width:600px){
-      .skills{grid-template-columns:1fr}
-      .skill{padding:1.4rem}
-      .skill:last-child{display:flex}
-      .skill:last-child .extra{align-self:flex-start}
-      .panel{border-radius:18px}
-      .panel .mod{font-size:.86rem}
-    }
-  }
-
-  /* ---------- print / export to PDF ---------- */
-  /* Napisany OD ZERA pod motyw JASNY. Stary blok istniał, żeby COFAĆ motyw ciemny:
-     body{color:#111} jest teraz NO-OPem, border-color:#ccc NADPISYWAŁOBY własny
-     (lepszy) hairline motywu, a{color:#111} ZABIJAŁO każdy bursztynowy link,
-     a #b06f10 to tylko 4.10:1 na bieli — nawet nie zdaje AA.
-     Zostaje WYŁĄCZNIE układ + rzeczy, których przeglądarka sama nie zrobi. */
-  @media print{
-    body{background:#fff}
-    /* --text/--muted/--muted-2/--amber/--mint są już drukowalne na bieli
-       (14.46 / 6.75 / 5.24 / 5.17 / 5.37 : 1). Nie ruszamy ich. */
-    /* .chips ZOSTAJE. To jedyne miejsce na tej stronie, gdzie e-mail i telefon są
-       TEKSTEM — ukrycie ich razem z .cta-row dawało wydruk portfolio bez jednej
-       danej kontaktowej. .cta-row znika, bo powtarza te same dane wielkimi
-       przyciskami. .chip-dl (bursztyn na bieli) jest już obsłużony niżej. */
-    .console,.pulse,.cta-row{display:none}
-    .panel,.id-card,.feat,.edu-card,.skill,.proj,.job{box-shadow:none!important}
-
-    /* PRZEGLĄDARKI NIE DRUKUJĄ TŁA. Każda kontrolka z WYPEŁNIENIEM bursztynowym
-       i BIAŁYM tekstem wydrukowałaby się jako biel na bieli. .btn-case siedzi
-       w .feat-cta (nie w .cta-row), więc NIE jest ukryty — musi zostać obrysowany. */
-    .btn-case,.chip-dl,.btn.primary{
-      background:none!important;color:var(--amber)!important;
-      border:1px solid var(--amber)!important;
-    }
-    .btn-case svg,.chip-dl svg,.btn.primary svg{stroke:var(--amber)!important;fill:none!important}
-
-    /* WYSPA CIEMNA W DRUKU: tło #0E1A1F zostanie porzucone, więc cały jasny chrom
-       wydrukowałby się bielą na bieli. Zdjęcie ZOSTAJE — <img> drukuje się normalnie. */
-    .feat-media{background:none!important;min-height:0}
-    .feat-media .corner,.feat-media .rec,.feat-media .play,.feat-media .pgloss{display:none}
-
-    /* UWAGA — ZALEŻNOŚĆ OD KOLEJNOŚCI: strona A4 ma ~794px CSS, więc
-       @media(max-width:860px) TEŻ się łapie przy druku. Ten blok wygrywa tylko
-       dlatego, że jest później przy tej samej specyficzności — musi więc
-       nadpisać każdą własność ustawioną tam (grid-template-columns, max-width,
-       margin-top). Nie zamieniać tych bloków miejscami. */
-    .reveal{opacity:1!important;transform:none!important}   /* bez tego wszystko, do czego
-                                                               użytkownik nie doscrollował,
-                                                               drukuje się PUSTE (opacity:0) */
-    .about-grid{grid-template-columns:minmax(0,1fr) 150px;column-gap:1.4rem}
-    .about-grid .sec-head{grid-column:1/-1}
-    .id-card{max-width:150px;margin-top:0;break-inside:avoid;page-break-inside:avoid}
-
-    /* Mata to KOLOR TŁA — przeglądarka i tak go porzuci, a padding zostawiłby pustą
-       12px rynnę i ścisnął zdjęcie ze 150px do 126px. W druku: zero paddingu. */
-    .id-frame{padding:0;background:#fff}
-    .id-frame::after,.id-frame .corner{display:none}   /* zdjęcie do CV bez celownika */
-
-
-    .sec,.job,.edu-card,.skill,.panel,.feat,.hobby{break-inside:avoid;page-break-inside:avoid}
-  }
-</style>
-
+<script src="./assets/site.js" defer></script>
+<link rel="stylesheet" href="./assets/common.css">
 </head>
 <body>
-
-
+<a class="skip-link" href="#main" data-en="Skip to content">Przejdź do treści</a>
 
   <div class="console">
     <a class="brand" href="#top" aria-label="Dawid Majewski — portfolio">DM <span>/</span> portfolio</a>
-    <nav aria-label="Nawigacja główna / Main navigation">
+    <button class="menu-btn" type="button" popovertarget="menu">Menu</button>
+    <nav id="menu" popover aria-label="Nawigacja główna" data-en-aria="Main navigation">
       <a href="#o-mnie" data-en="About">O mnie</a>
       <a href="#doswiadczenie" data-en="Experience">Doświadczenie</a>
       <a href="#projekty" data-en="Projects">Projekty</a>
@@ -633,41 +45,40 @@
       <a href="#umiejetnosci" data-en="Skills">Umiejętności</a>
       <a href="#kontakt" data-en="Contact">Kontakt</a>
     </nav>
-    <button class="lang-toggle" id="langBtn" type="button" aria-label="Zmień język / Change language">
-      <span data-role="pl">PL</span><span>/</span><span data-role="en">EN</span>
-    </button>
+    <a class="lang-toggle" id="langBtn" href="./en/" hreflang="en" aria-label="Przeczytaj tę stronę po angielsku"><span lang="pl">PL</span><span aria-hidden="true">/</span><span lang="en">EN</span></a>
   </div>
 
-  <main>
-    <!-- HERO -->
+  <main id="main" tabindex="-1">
+
     <header class="wrap hero" id="top">
-      <div class="reveal">
-        <span class="eyebrow" data-en="CS Student · AI &amp; Machine Learning">Student informatyki · SI i uczenie maszynowe</span>
+      <div>
+        <span class="eyebrow" data-en="CS Student · AI &amp; Machine Learning">Student informatyki · AI i&nbsp;uczenie maszynowe</span>
         <h1>Dawid<span class="last">Majewski</span></h1>
+<p class="hero-intro" data-en="I am an intern in an IT department, where I program and automate work with the help of AI. I also work in procurement and with customers. I want to build my career in IT consulting or systems implementation.">Jestem na stażu w&nbsp;dziale IT, gdzie programuję i&nbsp;automatyzuję pracę z&nbsp;pomocą AI. Pracuję też w&nbsp;zaopatrzeniu i&nbsp;obsługuję klientów. Chcę rozwijać się w&nbsp;konsultingu IT lub wdrażaniu systemów.</p>
         <div class="chips">
           <a class="chip" href="mailto:dawid.majewski.it@gmail.com">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             dawid.majewski.it@gmail.com
           </a>
           <a class="chip" href="tel:+48607250449">
-            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
             +48 607 250 449
           </a>
           <span class="chip">
-            <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
             Poznań / Łęka Mała
           </span>
           <a class="chip" href="https://github.com/dawidmajewskii" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" class="brand"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.88.12 3.18.77.84 1.24 1.92 1.24 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="brand"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.88.12 3.18.77.84 1.24 1.92 1.24 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z"/></svg>
             GitHub
           </a>
           <a class="chip" href="https://www.linkedin.com/in/dawid-majewski-012080421/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" class="brand"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="brand"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
             LinkedIn
           </a>
           <details class="cv-download">
             <summary class="chip chip-dl">
-            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
             <span data-en="Download CV (PDF)">Pobierz CV (PDF)</span>
           <svg class="cv-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
             <div class="cv-options">
@@ -678,50 +89,41 @@
         </div>
       </div>
 
-      <div class="panel reveal" aria-label="Obszary i narzędzia">
-        <div class="panel-head">
-          <span data-en="Areas &amp; tools">Obszary i narzędzia</span>
-        </div>
-        <div class="mod">
-          <span class="name" data-en="SQL &amp; databases">SQL i bazy danych</span>
-        </div>
-        <div class="mod">
-          <span class="name" data-en="AI tools">Narzędzia AI</span>
-        </div>
-        <div class="mod">
-          <span class="name" data-en="Microsoft 365">Microsoft 365</span>
-        </div>
-        <div class="mod">
-          <span class="name" data-en="IT infrastructure">Infrastruktura IT</span>
-        </div>
-        <div class="mod">
-          <span class="name" data-en="Web development">Tworzenie stron internetowych</span>
-        </div>
-        <div class="mod">
-          <span class="name" data-en="ERP systems">Systemy ERP</span>
-        </div>
-        <div class="mod">
-          <span class="name" data-en="Artificial intelligence &amp; machine learning">Sztuczna inteligencja i uczenie maszynowe</span>
-        </div>
-        <div class="mod">
-          <span class="name" data-en="Power BI">Power BI</span>
-        </div>
-      </div>
+      <section class="areas" aria-labelledby="areas-title">
+        <h2 id="areas-title" data-en="What I work with">W&nbsp;czym pracuję</h2>
+        <dl>
+          <div>
+            <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.6 7.1 10 10.2M17.4 7.1 14 10.2M6.6 16.9 10 13.8M17.4 16.9 14 13.8"/></svg><span data-en="AI &amp; machine learning">AI i&nbsp;uczenie maszynowe</span></dt>
+            <dd class="tags"><span>Claude Code</span><span>ChatGPT</span><span>GitHub Copilot</span></dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 17l-5-5 5-5M16 7l5 5-5 5M13 4l-2 16"/></svg><span data-en="Data">Dane</span></dt>
+            <dd class="tags"><span>SQL</span><span>Excel</span><span>Power BI</span></dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span data-en="IT support">Wsparcie IT</span></dt>
+            <dd class="tags"><span>Microsoft 365</span><span>ERP</span><span data-en="Networks">Sieci</span><span>Helpdesk</span></dd>
+          </div>
+          <div>
+            <dt><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16"/><path d="M7 8h.01M9.5 8h.01"/></svg><span data-en="Websites">Strony WWW</span></dt>
+            <dd class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Figma</span></dd>
+          </div>
+        </dl>
+      </section>
     </header>
 
-    <!-- O MNIE -->
     <section class="sec" id="o-mnie">
       <div class="wrap about-grid">
-        <div class="sec-head reveal">
+        <div class="sec-head">
           <h2 data-en="About">O mnie</h2>
         </div>
-        <div class="about reveal">
-          <p class="lead" data-en="I enjoy working with people and helping them understand technology. When talking to a customer, I want to understand their needs and clearly explain the available options. I want to develop a career in IT consulting or systems implementation, combining this approach with my interest in databases and SQL.">Lubię pracować z ludźmi i pomagać im zrozumieć technologię. W rozmowie z klientem zależy mi na tym, żeby poznać jego potrzeby i jasno wyjaśnić dostępne możliwości. Chcę rozwijać się w konsultingu IT lub wdrażaniu systemów, gdzie mogę połączyć ten sposób pracy z zainteresowaniem bazami danych i SQL.</p>
-          <p data-en="I am studying for a master’s degree in computer science while working in procurement and sales. Every day I speak with customers and suppliers, compare offers and look for solutions that fit their needs. I enjoy analysing which option will work best, what its limitations are and whether it offers good value for money.">Studiuję informatykę na II stopniu i pracuję przy zaopatrzeniu oraz sprzedaży. Na co dzień rozmawiam z klientami i dostawcami, porównuję oferty i szukam rozwiązań dopasowanych do potrzeb. Lubię analizować, co sprawdzi się najlepiej, jakie ma ograniczenia i czy jest warte swojej ceny.</p>
-          <p data-en="When something does not work, I try to understand why. I look for information in documentation and forums, try different approaches and learn from each attempt. I find it rewarding to discover a solution that gets something working again or makes someone’s daily work easier.">Gdy coś nie działa, staram się zrozumieć przyczynę. Szukam informacji w dokumentacji i na forach, sprawdzam różne podejścia i wyciągam wnioski z kolejnych prób. Satysfakcję daje mi znalezienie rozwiązania, które przywraca coś do działania lub ułatwia komuś codzienną pracę.</p>
+        <div class="about">
+          <p class="lead" data-en="I am studying for a master’s degree in computer science (AI and machine learning) and previously completed a degree specialising in network security. I combine my studies with an internship in an IT department and a job in procurement and sales.">Jestem na studiach magisterskich z&nbsp;informatyki (AI i&nbsp;uczenie maszynowe), a&nbsp;wcześniej ukończyłem studia I&nbsp;stopnia na specjalności bezpieczeństwo sieci informatycznych. Łączę naukę ze stażem w&nbsp;dziale IT oraz pracą w&nbsp;zaopatrzeniu i&nbsp;sprzedaży.</p>
+          <p data-en="I like automation and use AI responsibly. It helps me find the cause of a problem faster. I take care of security and data anonymisation, and I test solutions in practice. I enjoy seeing something work again or someone’s job get easier.">Lubię automatyzację i&nbsp;świadomie korzystam z&nbsp;AI. Dzięki temu szybciej docieram do przyczyny problemu. Dbam przy tym o&nbsp;bezpieczeństwo i&nbsp;anonimizację danych, a&nbsp;rozwiązania sprawdzam w&nbsp;praktyce. Cieszy mnie, gdy coś znowu działa albo komuś łatwiej się pracuje.</p>
+          <p data-en="I work well with people and explain technical matters clearly. When I talk to a customer, I first ask what they need and then tell them what the options are. Before I recommend or order something, I check what its downsides are and whether it is worth the price.">Dobrze pracuje mi się z&nbsp;ludźmi i&nbsp;jasno tłumaczę kwestie techniczne. W&nbsp;rozmowie z&nbsp;klientem najpierw pytam, czego potrzebuje, a&nbsp;potem mówię, co ma do wyboru. Zanim coś polecę albo zamówię, sprawdzam, jakie ma wady i&nbsp;czy jest warte swojej ceny.</p>
         </div>
 
-        <figure class="id-card reveal">
+        <figure class="id-card">
           <div class="id-frame">
             <picture>
               <source type="image/avif"
@@ -730,14 +132,13 @@
               <source type="image/webp"
                       srcset="./Img/dm-portrait-336.webp 336w, ./Img/dm-portrait-672.webp 672w"
                       sizes="(max-width:860px) 320px, 300px">
-              <!-- JPEG jako uniwersalny fallback. Zdjęcie nie ma już kanału alfa,
-                   więc fallback nic nie kosztuje (wcześniej wracałby biały prostokąt). -->
+
               <img src="./Img/dm-portrait-336.jpg"
                    srcset="./Img/dm-portrait-336.jpg 336w, ./Img/dm-portrait-672.jpg 672w"
                    sizes="(max-width:860px) 320px, 300px"
                    width="336" height="448"
                    decoding="async" fetchpriority="low"
-                   alt="Dawid Majewski — portret zawodowy"
+                   alt="Dawid Majewski, zdjęcie portretowe"
                    data-en-alt="Dawid Majewski — professional headshot">
             </picture>
           </div>
@@ -745,42 +146,55 @@
       </div>
     </section>
 
-    <!-- DOŚWIADCZENIE -->
     <section class="sec" id="doswiadczenie">
       <div class="wrap">
-        <div class="sec-head reveal">
+        <div class="sec-head">
           <h2 data-en="Experience">Doświadczenie</h2>
         </div>
         <div class="timeline">
 
-          <article class="job reveal">
+          <article class="job">
+            <div class="rail"><span class="st active"></span><span class="stem"></span></div>
+            <div class="job-body">
+              <div class="meta"><span class="now" data-en="● Current">● Obecnie</span><span data-en="Dec 2026 — present">12.2026 — obecnie</span><span>Leszno</span></div>
+              <h3 data-en="IT Department Internship">Staż w&nbsp;dziale IT</h3>
+              <div class="co">CC Partners</div>
+              <ul>
+                <li data-en="Writing and improving code with the help of AI">Piszę i&nbsp;poprawiam kod z&nbsp;pomocą AI.</li>
+                <li data-en="Automating repetitive work">Automatyzuję powtarzalną pracę.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="job">
             <div class="rail"><span class="st active"></span><span class="stem"></span></div>
             <div class="job-body">
               <div class="meta"><span class="now" data-en="● Current">● Obecnie</span><span data-en="2023 — present">2023 — obecnie</span><span>Rawicz</span></div>
               <h3 data-en="Procurement &amp; Sales Coordinator">Koordynator ds. zaopatrzenia i sprzedaży</h3>
               <div class="co" data-en="FISHKA — Pet &amp; Fishing Store">FISHKA — Market Zoologiczno-Wędkarski</div>
               <ul>
-                <li data-en="Managing B2B purchasing platforms">Obsługa platform zakupowych B2B</li>
-                <li data-en="Ordering and stock">Zamówienia i stany magazynowe</li>
-                <li data-en="Price lists and supplier data in Excel">Cenniki i dane od dostawców w Excelu</li>
-                <li data-en="Customer service and supplier contact">Obsługa klientów i kontakt z dostawcami</li>
+                <li data-en="Ordering goods on B2B purchasing platforms, issuing and receiving invoices">Zamawiam towar na platformach zakupowych B2B, wystawiam i&nbsp;przyjmuję faktury.</li>
+                <li data-en="Keeping track of stock and deciding what to order and when">Pilnuję stanów magazynowych i&nbsp;sam decyduję, co i&nbsp;kiedy zamówić.</li>
+                <li data-en="Comparing supplier offers, setting purchase prices and margins">Porównuję oferty dostawców, ustalam ceny zakupu i&nbsp;marże.</li>
+                <li data-en="Preparing Excel summaries of price lists, purchase prices and margins">Przygotowuję w&nbsp;Excelu zestawienia cenników, cen zakupu i&nbsp;marż.</li>
+                <li data-en="Customer service and supplier contact">Obsługuję klientów i&nbsp;kontaktuję się z&nbsp;dostawcami.</li>
               </ul>
             </div>
           </article>
 
-          <article class="job reveal">
+          <article class="job">
             <div class="rail"><span class="st"></span></div>
             <div class="job-body">
               <div class="meta"><span data-en="Internship · 3 months">Staż · 3 miesiące</span><span>2025</span><span>Leszno</span></div>
-              <h3 data-en="IT Department Internship">Staż w Dziale IT</h3>
+              <h3 data-en="IT Department Internship">Staż w&nbsp;dziale IT</h3>
               <div class="co">Leszczyńska Fabryka Pomp</div>
               <ul>
-                <li data-en="Designed a website from scratch in Figma. The design received positive feedback within the company and remained at the design stage.">Zaprojektowałem od podstaw stronę internetową w Figmie. Projekt spotkał się z pozytywnym odbiorem w firmie; pozostał na etapie projektu graficznego.</li>
-                <li data-en="Built a desktop application to monitor printers and toner usage and record computer cleaning dates. The application was put into use within the company.">Stworzyłem aplikację desktopową do monitorowania drukarek i zużycia tonerów oraz ewidencjonowania dat czyszczenia komputerów. Aplikacja trafiła do użytku w firmie.</li>
-                <li data-en="User technical support (Helpdesk) and hardware troubleshooting">Wsparcie techniczne użytkowników (Helpdesk) i rozwiązywanie problemów sprzętowych</li>
-                <li data-en="Administration and day-to-day maintenance of IT and network infrastructure">Administracja oraz bieżące utrzymanie infrastruktury IT i sieci</li>
-                <li data-en="Supporting production and business processes using ERP systems">Wsparcie procesów produkcyjnych i biznesowych przy użyciu systemów ERP</li>
-                <li data-en="Configuring workstations and preparing equipment">Konfiguracja stanowisk roboczych i przygotowywanie sprzętu</li>
+                <li data-en="Designed a website from scratch in Figma. People at the company liked it, but it stayed at the design stage.">Zaprojektowałem od podstaw stronę internetową w Figmie. Projekt spodobał się w firmie, ale nie został wdrożony.</li>
+                <li data-en="Built a desktop application that monitors printers and toner usage. It also records computer cleaning dates. The company started using it.">Stworzyłem aplikację desktopową do monitorowania drukarek i zużycia tonerów. Zapisuje też daty czyszczenia komputerów. Firma zaczęła z&nbsp;niej korzystać.</li>
+                <li data-en="User technical support (Helpdesk) and hardware troubleshooting">Pomagałem pracownikom w&nbsp;problemach technicznych i&nbsp;sprzętowych (helpdesk).</li>
+                <li data-en="Administration and day-to-day maintenance of IT and network infrastructure">Administrowałem infrastrukturą IT i&nbsp;siecią, na bieżąco dbałem o&nbsp;ich działanie.</li>
+                <li data-en="Helping employees use the ERP system and entering data into it">Pomagałem pracownikom w&nbsp;obsłudze systemu ERP i&nbsp;wprowadzałem do niego dane.</li>
+                <li data-en="Configuring workstations and preparing equipment">Konfigurowałem stanowiska i&nbsp;przygotowywałem sprzęt.</li>
               </ul>
             </div>
           </article>
@@ -789,40 +203,39 @@
       </div>
     </section>
 
-    <!-- PROJEKTY -->
     <section class="sec" id="projekty">
       <div class="wrap">
-        <div class="sec-head reveal">
+        <div class="sec-head">
           <h2 data-en="Projects">Projekty</h2>
         </div>
 
-        <div class="proj-group reveal">
-          <div class="grp-label"><span data-en="Featured project · Machine Learning">Projekt wyróżniony · Uczenie Maszynowe</span></div>
+        <div class="proj-group">
+          <div class="grp-label"><span data-en="Selected project · Machine Learning">Wybrany projekt · uczenie maszynowe</span></div>
 
           <article class="feat">
-            <a class="feat-media" href="./karty.html" aria-label="Otwórz case study: System rozpoznawania kart do gry">
+            <a class="feat-media" href="./karty.html" aria-label="Otwórz opis projektu: System rozpoznawania kart do gry" data-en-aria="Read the playing-card recognition case study">
               <span class="corner tl"></span><span class="corner tr"></span>
               <span class="corner bl"></span><span class="corner br"></span>
               <span class="rec">DEMO · Pi 4</span>
-              <img src="./Img/hardware.jpg" alt="Zbudowane urządzenie: Raspberry Pi z okablowaniem, głośnik i akumulator w białej obudowie" style="pointer-events:none">
+              <img src="./Img/hardware.jpg" width="1200" height="1600" loading="lazy" decoding="async" alt="Zbudowane urządzenie: Raspberry Pi z okablowaniem, głośnik i akumulator w białej obudowie" data-en-alt="The assembled device: Raspberry Pi, wiring, speaker and battery in a white enclosure" style="pointer-events:none">
               <span class="pgloss" data-en="watch the demo">obejrzyj demo</span>
-              <span class="play"><span><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
+              <span class="play"><span><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></span>
             </a>
             <div class="feat-body">
               <span class="feat-eyebrow"><span class="d"></span><span data-en="University · team of 6 · ML course · 2026">Studia · projekt zespołowy (6 osób) · 2026</span></span>
               <h3 data-en="Playing-card recognition system">System rozpoznawania kart do gry</h3>
-              <p data-en="Real-time recognition of all 52 cards on a Raspberry Pi 4. A fine-tuned YOLOv8n model, a grayscale camera and a Polish voice assistant that reads each card aloud — all inference on-device, no cloud. My area: the Raspberry Pi deployment and the recognition pipeline.">Rozpoznawanie 52 kart w czasie rzeczywistym na Raspberry Pi 4. Dostrojony model YOLOv8n, kamera w trybie mono i polski asystent głosowy, który odczytuje każdą kartę — cała inferencja lokalnie, bez chmury. Mój obszar: wdrożenie na Raspberry Pi i pipeline rozpoznawania.</p>
+              <p data-en="A Raspberry Pi 4 device that recognises playing cards and says their names aloud in Polish. In a test with a full deck it recognised all 52 cards correctly. It works without the internet. I was responsible for running the model on the Raspberry Pi and for everything from the camera image to the card’s name.">Urządzenie na Raspberry Pi 4, które rozpoznaje karty do gry i&nbsp;na głos podaje ich nazwy po polsku. W&nbsp;teście na całej talii poprawnie rozpoznało wszystkie 52 karty. Działa bez internetu. Odpowiadałem za uruchomienie modelu na Raspberry Pi i&nbsp;za całą drogę od obrazu z&nbsp;kamery do nazwy karty.</p>
               <div class="feat-metrics">
-                <span class="fm"><b>52</b><span data-en="card classes">klasy kart</span></span>
+                <span class="fm"><b>52/52</b><span data-en="cards in the test">kart w&nbsp;teście</span></span>
                 <span class="fm"><b>0.789</b><span>mAP50-95</span></span>
-                <span class="fm"><b>90–95%</b><span data-en="real-world">w praktyce</span></span>
+                <span class="fm"><b>90–95%</b><span data-en="model confidence">pewność modelu</span></span>
                 <span class="fm"><b>~5 FPS</b><span data-en="on Pi 4">na Pi 4</span></span>
               </div>
               <div class="ptags"><span>YOLOv8n</span><span>Raspberry Pi 4</span><span>PyTorch</span><span>OpenCV</span><span>Python</span><span>systemd</span></div>
               <div class="feat-cta">
                 <a class="btn-case" href="./karty.html">
-                  <span data-en="Read the case study">Zobacz case study</span>
-                  <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  <span data-en="Read the case study">Zobacz opis projektu</span>
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
                 </a>
               </div>
             </div>
@@ -832,83 +245,81 @@
       </div>
     </section>
 
-    <!-- WYKSZTAŁCENIE -->
     <section class="sec" id="wyksztalcenie">
       <div class="wrap">
-        <div class="sec-head reveal">
+        <div class="sec-head">
           <h2 data-en="Education">Wykształcenie</h2>
         </div>
         <div class="edu">
-          <div class="edu-card reveal">
+          <div class="edu-card">
             <span class="yr" data-en="2026 — present">2026 — obecnie</span>
-            <h3>Uniwersytet Merito we Wrocławiu</h3>
+            <h3 data-en="Merito University Wrocław">Uniwersytet Merito we Wrocławiu</h3>
             <div class="prog" data-en="Computer Science">Informatyka</div>
-            <div class="spec" data-en="Specialization: Artificial Intelligence &amp; Machine Learning">Specjalność: Sztuczna Inteligencja i Uczenie Maszynowe</div>
+            <div class="spec" data-en="Specialization: Artificial Intelligence &amp; Machine Learning">Specjalność: sztuczna inteligencja i&nbsp;uczenie maszynowe</div>
             <div class="lvl" data-en="Master's degree · part-time">Studia II stopnia · niestacjonarne</div>
           </div>
-          <div class="edu-card reveal">
+          <div class="edu-card">
             <span class="yr">2022 — 2026</span>
-            <h3>Uniwersytet Merito w Poznaniu</h3>
+            <h3 data-en="Merito University Poznań">Uniwersytet Merito w Poznaniu</h3>
             <div class="prog" data-en="Computer Science">Informatyka</div>
-            <div class="spec" data-en="Specialization: Network Security">Specjalność: Bezpieczeństwo sieci informatycznych</div>
+            <div class="spec" data-en="Specialization: Network Security">Specjalność: bezpieczeństwo sieci informatycznych</div>
             <div class="lvl" data-en="Bachelor's degree · part-time">Studia I stopnia · niestacjonarne</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- UMIEJĘTNOŚCI -->
     <section class="sec" id="umiejetnosci">
       <div class="wrap">
-        <div class="sec-head reveal">
+        <div class="sec-head">
           <h2 data-en="Skills">Umiejętności</h2>
         </div>
         <div class="skills">
 
-          <div class="skill reveal">
-            <span class="k"><svg viewBox="0 0 24 24"><path d="M8 17l-5-5 5-5M16 7l5 5-5 5M13 4l-2 16"/></svg><span data-en="Programming &amp; data">Programowanie i dane</span></span>
-            <h3 data-en="SQL &amp; databases">SQL i bazy danych</h3>
-            <p data-en="SQL is where I feel most confident, with knowledge developed through university and personal practice. I am learning Power BI and the foundations of Python.">SQL to obszar, w którym czuję się najpewniej — wiedzę rozwijam na studiach i we własnej praktyce. Power BI poznaję, a w Pythonie uczę się podstaw.</p>
-            <div class="tags"><span>SQL</span><span>MySQL</span><span>Power BI</span><span>Python</span></div>
-          </div>
-
-          <div class="skill reveal">
-            <span class="k"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.6 7.1 10 10.2M17.4 7.1 14 10.2M6.6 16.9 10 13.8M17.4 16.9 14 13.8"/></svg><span data-en="Practical applications">Praktyczne zastosowania</span></span>
+          <div class="skill">
+            <span class="k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.6 7.1 10 10.2M17.4 7.1 14 10.2M6.6 16.9 10 13.8M17.4 16.9 14 13.8"/></svg><span data-en="Every day">Na co dzień</span></span>
             <h3 data-en="AI tools">Narzędzia AI</h3>
-            <p data-en="I use AI tools to analyse information, learn, and build websites and applications. With their assistance, I built a desktop application for printer monitoring and computer maintenance records that was put into use within the company.">Narzędzia AI wykorzystuję do analizy informacji, nauki oraz tworzenia stron i aplikacji. Z ich pomocą stworzyłem aplikację desktopową do monitorowania drukarek i ewidencji konserwacji komputerów, która trafiła do użytku w firmie.</p>
-            <div class="tags"><span data-en="Analysis">Analiza</span><span data-en="AI-assisted development">Tworzenie z AI</span></div>
+            <p data-en="I use them every day: when I write code, look for a bug, automate work or learn something new. During my first internship I used them to build a desktop application for monitoring printers, which the company started using.">Używam ich codziennie: kiedy piszę kod, szukam błędu, automatyzuję pracę albo uczę się czegoś nowego. Na pierwszym stażu zrobiłem z&nbsp;ich pomocą aplikację desktopową do monitorowania drukarek, z&nbsp;której firma zaczęła korzystać.</p>
+            <div class="tags"><span>Claude Code</span><span>ChatGPT</span><span>GitHub Copilot</span><span>Cursor</span><span>Antigravity</span></div>
           </div>
 
-          <div class="skill reveal">
-            <span class="k"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-en="Office tools">Narzędzia biurowe</span></span>
-            <h3 data-en="Microsoft 365">Microsoft 365</h3>
-            <p data-en="I have a very good working knowledge of Microsoft 365 and use it daily. I work with price lists and supplier data in Excel, and use the other tools for documents and communication.">Bardzo dobrze znam Microsoft 365 i korzystam z niego w codziennej pracy. W Excelu pracuję z cennikami i danymi od dostawców, a pozostałe narzędzia wykorzystuję do dokumentów i komunikacji.</p>
-            <div class="tags"><span>Microsoft 365</span><span>Google Workspace</span></div>
+          <div class="skill">
+            <span class="k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8 17l-5-5 5-5M16 7l5 5-5 5M13 4l-2 16"/></svg><span data-en="Programming &amp; data">Programowanie i dane</span></span>
+            <h3 data-en="SQL &amp; databases">SQL i bazy danych</h3>
+            <p data-en="I feel most confident with SQL. I learn it at university and on my own. I am also getting to know Power BI, Power Query and the basics of Python.">Najpewniej czuję się w SQL. Uczę się go na studiach i&nbsp;samodzielnie. Poznaję też Power BI, Power Query i&nbsp;podstawy Pythona.</p>
+            <div class="tags"><span>SQL</span><span>MySQL</span><span>PostgreSQL</span><span>Power BI</span><span>Python</span></div>
           </div>
 
-          <div class="skill reveal">
-            <span class="k"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16"/><path d="M7 8h.01M9.5 8h.01"/></svg><span data-en="Web &amp; tooling">Web i narzędzia</span></span>
+          <div class="skill">
+            <span class="k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span data-en="Office tools">Narzędzia biurowe</span></span>
+            <h3 data-en="Microsoft 365 &amp; Excel">Microsoft 365 i&nbsp;Excel</h3>
+            <p data-en="I know Microsoft 365 very well and use it at work every day. In Excel I use pivot tables, charts and the VLOOKUP, IF and SUMIF functions, mainly for price lists and supplier data. I use the other programs for documents and communication.">Bardzo dobrze znam Microsoft 365 i używam go codziennie w pracy. W&nbsp;Excelu korzystam z&nbsp;tabel przestawnych, wykresów i&nbsp;funkcji WYSZUKAJ.PIONOWO, JEŻELI i&nbsp;SUMA.JEŻELI, głównie przy cennikach i&nbsp;danych od dostawców. Reszty programów używam do pisania dokumentów i&nbsp;kontaktu z&nbsp;ludźmi.</p>
+            <div class="tags"><span>Microsoft 365</span><span>Excel</span><span>Google Workspace</span></div>
+          </div>
+
+          <div class="skill">
+            <span class="k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 10h16"/><path d="M7 8h.01M9.5 8h.01"/></svg><span data-en="Web &amp; tooling">Web i narzędzia</span></span>
             <h3 data-en="Websites &amp; Figma">Strony internetowe i Figma</h3>
-            <p data-en="During my internship I designed a website from scratch in Figma that received positive feedback within the company. I also develop my own portfolio with HTML, CSS and JavaScript, using AI tools.">Podczas stażu zaprojektowałem od podstaw stronę internetową w Figmie, która spotkała się z pozytywnym odbiorem w firmie. Rozwijam też własne portfolio w HTML, CSS i JavaScript, korzystając z narzędzi AI.</p>
+            <p data-en="During my first internship I designed a website from scratch in Figma, and people at the company liked it. I build my own portfolio in HTML, CSS and JavaScript with the help of AI tools.">Na pierwszym stażu zaprojektowałem w&nbsp;Figmie stronę internetową od podstaw. Projekt spodobał się w firmie. Swoje portfolio robię w HTML, CSS i JavaScript z pomocą narzędzi AI.</p>
             <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GitHub</span><span>Figma</span></div>
           </div>
 
-          <div class="skill reveal">
-            <span class="k"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span data-en="IT Infrastructure">Infrastruktura IT</span></span>
+          <div class="skill">
+            <span class="k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg><span data-en="IT Infrastructure">Infrastruktura IT</span></span>
             <h3 data-en="IT infrastructure &amp; networks">Infrastruktura IT i sieci</h3>
-            <p data-en="During my internship I prepared workstations, configured hardware and helped users resolve technical problems. I also worked on maintaining the plant’s network, drawing on my undergraduate studies in network security.">Na stażu przygotowywałem stanowiska, konfigurowałem sprzęt i pomagałem użytkownikom rozwiązywać problemy. Pracowałem również przy utrzymaniu sieci zakładu, wykorzystując wiedzę ze studiów o specjalności bezpieczeństwo sieci.</p>
+            <p data-en="During my first internship I prepared workstations, configured hardware and helped users when something did not work. I also worked on maintaining the plant’s network. What I learned in my network security degree came in useful.">Na pierwszym stażu przygotowywałem stanowiska, konfigurowałem sprzęt i pomagałem użytkownikom, gdy coś nie działało. Pracowałem też przy utrzymaniu sieci zakładu. Przydało się to, czego nauczyłem się na studiach o&nbsp;bezpieczeństwie sieci.</p>
             <div class="tags"><span data-en="Operating systems">Systemy operacyjne</span><span data-en="Virtualization">Wirtualizacja</span><span>Helpdesk</span><span>LAN/WAN</span></div>
           </div>
 
-          <div class="skill reveal">
-            <span class="k"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.6 7.1 10 10.2M17.4 7.1 14 10.2M6.6 16.9 10 13.8M17.4 16.9 14 13.8"/></svg><span data-en="Degree specialization">Specjalizacja studiów</span></span>
+          <div class="skill">
+            <span class="k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="5" cy="18" r="1.8"/><circle cx="19" cy="18" r="1.8"/><path d="M6.6 7.1 10 10.2M17.4 7.1 14 10.2M6.6 16.9 10 13.8M17.4 16.9 14 13.8"/></svg><span data-en="Degree specialisation">Specjalność na studiach</span></span>
             <h3 data-en="AI &amp; machine learning">Sztuczna inteligencja i uczenie maszynowe</h3>
-            <p data-en="I am developing my knowledge of machine learning through my master’s degree. I am interested in choosing methods for a problem, preparing data and evaluating model results.">Na studiach magisterskich rozwijam wiedzę o uczeniu maszynowym. Interesuje mnie dobór metod do problemu, przygotowanie danych i ocena wyników modeli.</p>
-            <div class="tags"><span data-en="Machine learning">Uczenie maszynowe</span></div>
+            <p data-en="This is the specialisation of my master’s degree. I am interested in how to choose a method for a problem, prepare the data and evaluate the results. In class I also worked with the OpenAI API. I built a search that understands the meaning of a question, an assistant that answers from a given set of texts (RAG) and a tool that reads data from receipts and screenshots.">To moja specjalność na studiach magisterskich. Interesuje mnie, jak dobrać metodę do problemu, przygotować dane i ocenić wyniki modelu. Na zajęciach pracowałem też z&nbsp;API OpenAI. Zrobiłem wyszukiwarkę, która rozumie sens pytania, asystenta odpowiadającego na podstawie podanych tekstów (RAG) i&nbsp;narzędzie do odczytywania danych z&nbsp;paragonów i&nbsp;zrzutów ekranu.</p>
+            <div class="tags"><span>Python</span><span>scikit-learn</span><span>PyTorch</span><span>Keras</span><span>YOLOv8</span><span>Jupyter</span><span>OpenAI API</span><span>RAG</span></div>
           </div>
 
-          <div class="skill reveal">
-            <span class="k"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M3 11h18M7 15h3"/></svg><span data-en="Additional">Dodatkowe</span></span>
+          <div class="skill">
+            <span class="k"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="2"/><path d="M3 11h18M7 15h3"/></svg><span data-en="Other">Pozostałe</span></span>
             <h3 data-en="Languages &amp; licenses">Języki i uprawnienia</h3>
             <div class="extra" data-en="<span class='lang'><b>Polish</b> native</span><span class='sep'>/</span><span class='lang'><b>English</b> B2</span><span class='sep'>/</span><span class='lang'><b>Driving license</b> cat. B</span>">
               <span class="lang"><b>Polski</b> ojczysty</span>
@@ -923,26 +334,25 @@
       </div>
     </section>
 
-    <!-- KONTAKT -->
     <section class="sec contact" id="kontakt">
       <div class="wrap">
-        <h2 class="reveal" data-en="Contact">Kontakt</h2>
-        <div class="cta-row reveal">
+        <h2  data-en="Contact">Kontakt</h2>
+        <div class="cta-row">
           <a class="btn primary" href="mailto:dawid.majewski.it@gmail.com">
-            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
             dawid.majewski.it@gmail.com
           </a>
           <a class="btn ghost" href="tel:+48607250449">
-            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
             +48 607 250 449
           </a>
 
           <a class="btn ghost" href="https://github.com/dawidmajewskii" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" class="brand"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.88.12 3.18.77.84 1.24 1.92 1.24 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="brand"><path d="M12 .5C5.37.5 0 5.87 0 12.5c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.05-.02-2.06-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.09 1.84 1.24 1.84 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.34-5.47-5.95 0-1.31.47-2.39 1.24-3.23-.13-.3-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.25 2.88.12 3.18.77.84 1.24 1.92 1.24 3.23 0 4.62-2.81 5.64-5.49 5.94.43.37.81 1.1.81 2.22 0 1.6-.01 2.9-.01 3.29 0 .32.22.7.83.58A12.01 12.01 0 0 0 24 12.5C24 5.87 18.63.5 12 .5Z"/></svg>
             GitHub
           </a>
           <a class="btn ghost" href="https://www.linkedin.com/in/dawid-majewski-012080421/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" class="brand"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" class="brand"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
             LinkedIn
           </a>
         </div>
@@ -960,90 +370,10 @@
           </span>
           <span>Poznań / Łęka Mała · PL</span>
         </div>
-        <p class="rodo" data-en="I hereby consent to the processing of my personal data for the purposes necessary to carry out the recruitment process (in accordance with the Personal Data Protection Act of 10 May 2018 (Journal of Laws 2018, item 1000) and Regulation (EU) 2016/679 of the European Parliament and of the Council (GDPR)).">Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji (zgodnie z ustawą z dnia 10 maja 2018 roku o ochronie danych osobowych (Dz. U. z 2018, poz. 1000) oraz zgodnie z Rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 (RODO)).</p>
+        <p class="rodo" data-en="The recruitment consent statement is included in the downloadable CV.">Zgoda na przetwarzanie danych w&nbsp;rekrutacji jest w&nbsp;CV do pobrania.</p>
       </div>
     </footer>
   </main>
 
-<script>
-
-  // ---- language toggle (PL / EN) ----
-  (function(){
-    var btn=document.getElementById('langBtn');
-    var els=document.querySelectorAll('[data-en]');
-    var pl=[];
-    els.forEach(function(el){pl.push(el.innerHTML);});
-    var cur='pl';
-    function apply(lang){
-      els.forEach(function(el,i){
-        el.innerHTML = (lang==='en') ? el.getAttribute('data-en') : pl[i];
-      });
-      // atrybutu alt nie da się przetłumaczyć przez innerHTML — osobne przejście
-      document.querySelectorAll('[data-en-alt]').forEach(function(el){
-        if(el.getAttribute('data-pl-alt')===null) el.setAttribute('data-pl-alt', el.getAttribute('alt')||'');
-        el.setAttribute('alt', (lang==='en') ? el.getAttribute('data-en-alt') : el.getAttribute('data-pl-alt'));
-      });
-      document.documentElement.lang = lang;
-      btn.querySelector('[data-role=pl]').classList.toggle('active',lang==='pl');
-      btn.querySelector('[data-role=en]').classList.toggle('active',lang==='en');
-      cur=lang;
-      try{localStorage.setItem('cv-lang',lang);}catch(e){}
-    }
-    // Kolejność źródeł języka: ?lang= w URL-u > localStorage > polski.
-    // URL musi być pierwszy I zapisywalny, inaczej angielskiej wersji nie da się
-    // nikomu wysłać ani zaindeksować — cały przekład siedzi w atrybutach data-en,
-    // a atrybuty nie są treścią, którą widzi wyszukiwarka.
-    function fromUrl(){
-      try{ return new URLSearchParams(location.search).get('lang'); }catch(e){ return null; }
-    }
-    function writeUrl(lang){
-      if(!window.history||!history.replaceState) return;
-      try{
-        var u=new URL(location.href);
-        if(lang==='en') u.searchParams.set('lang','en'); else u.searchParams.delete('lang');
-        history.replaceState(null,'',u.pathname+u.search+u.hash);
-      }catch(e){}
-    }
-    btn.addEventListener('click',function(){
-      var next=(cur==='en'?'pl':'en'); apply(next); writeUrl(next);
-    });
-    var saved=null; try{saved=localStorage.getItem('cv-lang');}catch(e){}
-    var q=fromUrl();
-    apply(q==='en' ? 'en' : (q==='pl' ? 'pl' : (saved==='en'?'en':'pl')));
-  })();
-
-  // Natywne details działa również bez JavaScriptu.
-  var cvDownloads = document.querySelectorAll('.cv-download');
-  cvDownloads.forEach(function(menu){
-    menu.addEventListener('toggle', function(){
-      if(menu.open) cvDownloads.forEach(function(other){ if(other !== menu) other.open = false; });
-    });
-  });
-  document.addEventListener('click', function(event){
-    cvDownloads.forEach(function(menu){ if(!menu.contains(event.target)) menu.open = false; });
-  });
-  document.addEventListener('keydown', function(event){
-    if(event.key === 'Escape') cvDownloads.forEach(function(menu){
-      if(menu.open){ menu.open = false; menu.querySelector('summary').focus(); }
-    });
-  });
-  // Wskazanie aktualnie czytanej sekcji w nawigacji.
-  var sectionLinks = document.querySelectorAll('.console nav a[href^="#"]');
-  var sectionObserver = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if(!entry.isIntersecting) return;
-      sectionLinks.forEach(function(link){
-        if(link.hash === '#' + entry.target.id){
-          link.setAttribute('aria-current', 'location');
-        } else {
-          link.removeAttribute('aria-current');
-        }
-      });
-    });
-  }, {rootMargin:'-20% 0px -55% 0px', threshold:0});
-  document.querySelectorAll('main section[id]').forEach(function(section){
-    sectionObserver.observe(section);
-  });
-</script>
 </body>
 </html>
